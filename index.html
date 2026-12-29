@@ -5,76 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>תרגול לבגרות – מתמטיקה 5 יח״ל</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#3454d1">
+<meta name="theme-color" content="#5b4fc7">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 :root {
-  --bg: #f4f6fb; --card: #ffffff; --ink: #1c2333; --muted: #667089; --line: #dfe3ee;
-  --accent: #3454d1; --accent-bg: #e8edff;
-  --easy: #2b8a3e; --easy-bg: #e3f6e8;
-  --review: #d9480f; --review-bg: #ffe9dc;
-  --none-bg: #eceff6; --part-bg: #fff3bf;
+  --bg: #f6f4fb; --card: #ffffff; --ink: #231f3a; --muted: #6a6585; --line: #e6e0f3;
+  --accent: #5b4fc7; --accent-bg: #ece9fb;
+  --easy: #217a5a; --easy-bg: #e0f4ec; --easy-bar: #3a9a74;
+  --review: #b84a22; --review-bg: #fdeadf; --review-bar: #e07a4f;
+  --none-bg: #efecf7; --part-bg: #fdf0cc;
+  --radius: 20px; --shadow: 0 2px 12px rgba(91, 79, 199, .08);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; padding: 0; }
 body {
   background: var(--bg); color: var(--ink);
   font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Hebrew", "Arial Hebrew", Arial, sans-serif;
-  font-size: 17px; line-height: 1.4;
-  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  font-size: 17px; line-height: 1.45;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 body.locked { overflow: hidden; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
 header {
-  position: sticky; top: 0; z-index: 5; background: var(--card);
-  border-bottom: 1px solid var(--line);
-  display: flex; align-items: center; gap: 8px; padding: 10px 12px; min-height: 56px;
+  position: sticky; top: 0; z-index: 5; background: rgba(246, 244, 251, .94);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-height: 60px;
 }
-header h1 { font-size: 19px; margin: 0; flex: 1; font-weight: 700; }
+header h1 { font-size: 21px; margin: 0; flex: 1; font-weight: 800; }
 .back {
-  border: 1px solid var(--line); background: var(--card); border-radius: 10px;
-  min-height: 40px; padding: 0 12px; font-weight: 600; color: var(--accent);
+  border: 0; background: var(--accent-bg); border-radius: 12px;
+  min-height: 42px; padding: 0 14px; font-weight: 700; color: var(--accent);
 }
-main { padding: 12px; max-width: 720px; margin: 0 auto; }
-h2 { font-size: 17px; margin: 18px 0 8px; color: var(--muted); font-weight: 700; }
+main { padding: 4px 16px 12px; max-width: 720px; margin: 0 auto; }
+h2 { font-size: 17px; margin: 24px 2px 10px; color: var(--ink); font-weight: 800; }
+h2 + .muted { margin: -4px 2px 10px; }
 .muted { color: var(--muted); font-size: 15px; }
 
 .card {
   display: block; width: 100%; text-align: start; background: var(--card);
-  border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 0 0 10px;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 0 0 12px;
+  box-shadow: var(--shadow);
 }
-button.card { min-height: 64px; }
-.card h3 { margin: 0 0 6px; font-size: 18px; }
-.bar { height: 8px; background: var(--none-bg); border-radius: 6px; overflow: hidden; margin-top: 8px; }
-.bar > i { display: block; height: 100%; background: var(--easy); }
+button.card { min-height: 72px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+.bar { display: flex; height: 10px; background: var(--none-bg); border-radius: 8px; overflow: hidden; margin-top: 10px; }
+.bar > i { display: block; height: 100%; background: var(--easy-bar); }
+.bar > i.r { background: var(--review-bar); }
 .meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
 .badge { background: var(--review-bg); color: var(--review); border-radius: 999px; padding: 1px 10px; font-weight: 700; font-size: 14px; }
+.badge.ok { background: var(--easy-bg); color: var(--easy); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; }
 .cell {
-  position: relative; aspect-ratio: 1 / 1; min-height: 52px; border-radius: 12px;
+  position: relative; aspect-ratio: 1 / 1; min-height: 52px; border-radius: 16px;
   border: 2px solid transparent; font-weight: 700; font-size: 18px; background: var(--none-bg);
 }
 .cell.part { background: var(--part-bg); }
 .cell.all { background: var(--easy-bg); border-color: var(--easy); }
 .cell.rev::after {
   content: ""; position: absolute; top: 5px; inset-inline-start: 5px;
-  width: 11px; height: 11px; border-radius: 50%; background: var(--review);
+  width: 11px; height: 11px; border-radius: 50%; background: var(--review-bar);
 }
 .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--muted); }
 .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-inline-end: 5px; vertical-align: -1px; background: var(--none-bg); }
 .legend .l-part::before { background: var(--part-bg); }
 .legend .l-all::before { background: var(--easy-bg); outline: 2px solid var(--easy); outline-offset: -2px; }
-.legend .l-rev::before { background: var(--review); border-radius: 50%; }
+.legend .l-rev::before { background: var(--review-bar); border-radius: 50%; }
 
-.group-title { font-size: 15px; color: var(--muted); font-weight: 700; margin: 16px 2px 6px; }
+.group-title { font-size: 15px; color: var(--accent); font-weight: 800; margin: 20px 2px 8px; }
 .row {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
   text-align: start; background: var(--card); border: 1px solid var(--line);
-  border-radius: 12px; padding: 10px 14px; min-height: 58px; margin-bottom: 8px;
+  border-radius: 16px; padding: 10px 16px; min-height: 60px; margin-bottom: 8px;
 }
 .row .rl { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .row .rl b { font-weight: 700; }
@@ -86,24 +91,29 @@ button.card { min-height: 64px; }
 
 nav.tabs {
   position: fixed; bottom: 0; inset-inline: 0; z-index: 6; background: var(--card);
-  border-top: 1px solid var(--line); display: flex;
-  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--line); display: flex; gap: 6px;
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
 }
-nav.tabs button { flex: 1; border: 0; background: none; min-height: 62px; font-size: 15px; font-weight: 600; color: var(--muted); }
+nav.tabs button { flex: 1; border: 0; background: none; min-height: 56px; font-size: 15px; font-weight: 700; color: var(--muted); border-radius: 16px; }
 nav.tabs button.on { color: var(--accent); background: var(--accent-bg); }
 nav.tabs .ico { display: block; font-size: 20px; line-height: 1.1; }
 
-.backdrop { position: fixed; inset: 0; background: rgba(20, 26, 40, .45); z-index: 20; }
+.backdrop { position: fixed; inset: 0; background: rgba(35, 31, 58, .42); z-index: 20; }
 .sheet {
   position: fixed; inset-inline: 0; bottom: 0; z-index: 21; background: var(--card);
-  border-radius: 20px 20px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+  border-radius: 26px 26px 0 0; padding: 22px 18px calc(18px + env(safe-area-inset-bottom));
   max-height: 88vh; overflow: auto; max-width: 720px; margin: 0 auto;
-  box-shadow: 0 -8px 30px rgba(0,0,0,.2);
+  box-shadow: 0 -8px 30px rgba(35, 31, 58, .22);
+  animation: rise .18s ease-out;
 }
+.sheet::before { content: ""; position: absolute; top: 8px; inset-inline: 0; margin: 0 auto; width: 40px; height: 4px; border-radius: 4px; background: var(--line); }
+@keyframes rise { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+@keyframes fadein { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .fb, .ring-fg { animation: none !important; transition: none !important; } }
 .sheet h3 { margin: 4px 0 12px; font-size: 18px; }
 .stbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .stbtns button {
-  min-height: 62px; border-radius: 12px; border: 2px solid var(--line); background: var(--card);
+  min-height: 64px; border-radius: 16px; border: 2px solid var(--line); background: var(--card);
   font-weight: 700; font-size: 15px; padding: 4px;
 }
 .stbtns button.on.none { background: var(--none-bg); border-color: var(--muted); }
@@ -111,31 +121,63 @@ nav.tabs .ico { display: block; font-size: 20px; line-height: 1.1; }
 .stbtns button.on.review { background: var(--review-bg); border-color: var(--review); color: var(--review); }
 label.f { display: block; margin-top: 12px; font-weight: 600; font-size: 15px; }
 select, input[type=text], input[type=number], textarea {
-  width: 100%; margin-top: 4px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-height: 46px;
+  width: 100%; margin-top: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: #fff; min-height: 48px;
 }
+select:focus, input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 textarea { resize: vertical; }
 
 .btn {
-  display: block; width: 100%; min-height: 50px; border-radius: 12px; border: 1px solid var(--line);
+  display: block; width: 100%; min-height: 52px; border-radius: 16px; border: 1px solid var(--line);
   background: var(--card); font-weight: 700; margin-top: 10px; padding: 8px 12px;
 }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.danger { color: var(--review); border-color: var(--review); }
+.btn.danger { color: var(--review); border-color: var(--review-bar); }
 .btn.small { min-height: 40px; width: auto; display: inline-block; margin: 0; padding: 4px 12px; font-size: 15px; }
 .inline { display: flex; gap: 8px; align-items: flex-end; }
 .inline > * { flex: 1; }
 .inline > .btn { flex: 0 0 auto; width: auto; margin-top: 0; }
-.banner { background: #fff4e0; border: 1px solid #ffd08a; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 15px; }
+.banner { background: #fff4e0; border: 1px solid #ffd9a0; border-radius: 16px; padding: 10px 14px; margin-bottom: 12px; font-size: 15px; }
 .banner.bad { background: #ffe3e3; border-color: #ffa8a8; }
-.banner.ok { background: var(--easy-bg); border-color: #8fd19e; }
+.banner.ok { background: var(--easy-bg); border-color: #a9dcc6; animation: fadein .25s ease-out; }
 .empty { text-align: center; color: var(--muted); padding: 28px 10px; }
-.qrow { display: flex; align-items: center; gap: 8px; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-bottom: 6px; }
+.qrow { display: flex; align-items: center; gap: 8px; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px 12px; margin-bottom: 6px; }
 .qrow.hid { opacity: .55; }
 .qrow .acts { display: flex; gap: 6px; }
-.dlg { position: fixed; z-index: 30; inset-inline: 16px; top: 22vh; background: var(--card); border-radius: 16px; padding: 18px; max-width: 460px; margin: 0 auto; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
-.dlg-back { position: fixed; inset: 0; background: rgba(20,26,40,.55); z-index: 29; }
+.dlg { position: fixed; z-index: 30; inset-inline: 16px; top: 18vh; background: var(--card); border-radius: 22px; padding: 20px; max-width: 460px; margin: 0 auto; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.dlg-back { position: fixed; inset: 0; background: rgba(35,31,58,.5); z-index: 29; }
 .dlg p { margin: 0 0 6px; }
 .dlg .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* summary card (home) */
+.summary {
+  display: flex; align-items: center; gap: 16px; color: #fff; border-radius: 24px; padding: 18px; margin: 4px 0 12px;
+  background: linear-gradient(135deg, #5b4fc7, #7160d8); box-shadow: 0 6px 20px rgba(91, 79, 199, .28);
+}
+.ring { position: relative; width: 92px; height: 92px; flex: none; }
+.ring svg { width: 92px; height: 92px; transform: rotate(-90deg); }
+.ring-bg { stroke: rgba(255, 255, 255, .26); }
+.ring-fg { stroke: #fff; transition: stroke-dashoffset .6s ease-out; }
+.ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 800; }
+.summary .big { font-size: 20px; font-weight: 800; line-height: 1.3; }
+.summary .small { font-size: 15px; margin-top: 4px; opacity: .96; }
+.summary .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.summary .pill { background: rgba(255, 255, 255, .2); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 700; }
+
+/* progress by topic */
+.trow { display: block; width: 100%; text-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow); }
+button.trow { min-height: 64px; }
+.trow .tt { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 700; }
+.trow .tt span:last-child { color: var(--muted); font-size: 15px; white-space: nowrap; }
+.trow.zero { padding: 9px 14px; box-shadow: none; background: transparent; border-style: dashed; }
+.trow.zero .tt { color: var(--muted); font-weight: 600; }
+.trow .tm { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; font-size: 14px; font-weight: 700; }
+.trow .tm .e { color: var(--easy); }
+.trow .tm .r { color: var(--review); }
+.fb { margin: 10px 2px 0; padding: 8px 12px; border-radius: 14px; background: var(--accent-bg); color: var(--ink); font-size: 15px; font-weight: 600; animation: fadein .25s ease-out; }
+.fb.done { background: var(--easy-bg); color: var(--easy); }
+.newtopic { display: flex; gap: 8px; align-items: flex-end; margin-top: 4px; }
+.newtopic input { margin-top: 0; }
+.err { color: var(--review); font-size: 14px; margin: 6px 0 0; }
 textarea.json { direction: ltr; font-family: ui-monospace, Menlo, monospace; font-size: 12px; min-height: 110px; }
 </style>
 </head>
@@ -152,7 +194,7 @@ textarea.json { direction: ltr; font-family: ui-monospace, Menlo, monospace; fon
 
 // Saved-data format version. Raise it when the saved format changes and
 // add a migration in MIGRATIONS below, so old data is converted, never lost.
-const DATA_VERSION = 1;
+const DATA_VERSION = 2;
 const STORAGE_KEY = "bagrutTracker";
 
 // Topics the student can pick for a question (editable).
@@ -200,7 +242,17 @@ const SEED_CUSTOM_BOOKS = [
 
 // Data migrations: MIGRATIONS[n] converts saved data from version n to n+1.
 const MIGRATIONS = {
-  // 1: function (d) { /* change d here */ d.version = 2; return d; }
+  // 1 -> 2: adds customTopics (topics she created herself). Any topic already used on a question
+  // or chapter that is not in the built-in TOPICS list is kept as a custom topic, so nothing is lost.
+  1: function (d) {
+    const extra = [];
+    const add = function (t) { if (typeof t === "string" && t && TOPICS.indexOf(t) < 0 && extra.indexOf(t) < 0) extra.push(t); };
+    if (d.items && typeof d.items === "object") for (const k of Object.keys(d.items)) add(d.items[k] && d.items[k].topic);
+    if (Array.isArray(d.customBooks)) for (const b of d.customBooks) for (const c of (b && Array.isArray(b.chapters) ? b.chapters : [])) add(c && c.topic);
+    d.customTopics = extra;
+    d.version = 2;
+    return d;
+  }
 };
 
 /* =====================================================================
@@ -224,6 +276,13 @@ function fmtDate(iso) {
   const p = String(iso).split("-");
   return p.length === 3 ? (+p[2]) + "." + (+p[1]) + "." + p[0] : iso;
 }
+function cleanTopicName(t) { return String(t || "").replace(/\s+/g, " ").trim().slice(0, 60); }
+// Start of the current week (Sunday) as YYYY-MM-DD, to count "done this week".
+function weekStart() {
+  const d = new Date();
+  d.setDate(d.getDate() - d.getDay());
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
 function daysSince(iso) {
   const t = Date.parse(iso);
   return isNaN(t) ? Infinity : (Date.now() - t) / 86400000;
@@ -237,7 +296,7 @@ let loadProblem = "";
 
 // Empty data with no books. Used as the base when cleaning loaded or imported data.
 function blankData() {
-  return { app: "bagrut-tracker", version: DATA_VERSION, items: {}, customBooks: [], nextBookId: 1, lastExport: null };
+  return { app: "bagrut-tracker", version: DATA_VERSION, items: {}, customBooks: [], customTopics: [], nextBookId: 1, lastExport: null };
 }
 // What a brand-new app starts with: blank data plus the built-in question books.
 function freshData() {
@@ -292,6 +351,14 @@ function normalize(d) {
       out.customBooks.push(nb);
     }
   }
+  // Custom topics: cleaned, unique, never a built-in name. Any topic used by a question or chapter
+  // but missing from both lists is added, so a topic can never be "lost" or invisible in the menus.
+  const addTopic = function (t) {
+    if (typeof t === "string" && t && TOPICS.indexOf(t) < 0 && out.customTopics.indexOf(t) < 0) out.customTopics.push(t);
+  };
+  if (Array.isArray(d.customTopics)) d.customTopics.forEach(function (t) { addTopic(typeof t === "string" ? cleanTopicName(t) : ""); });
+  for (const k of Object.keys(out.items)) addTopic(out.items[k].topic);
+  for (const b of out.customBooks) for (const c of b.chapters) addTopic(c.topic);
   out.nextBookId = Math.max(parseInt(d.nextBookId, 10) || 1, out.customBooks.length + 1);
   out.lastExport = typeof d.lastExport === "string" ? d.lastExport : null;
   return out;
@@ -404,7 +471,7 @@ function cat() {
     catalog = buildCatalog();
     index = {};
     for (const b of catalog) for (const u of b.units) for (const g of u.groups) for (const it of g.items) {
-      it.bookId = b.id; it.unitKey = u.key; index[it.id] = it;
+      it.bookId = b.id; it.unitKey = u.key; it.unit = u; it.group = g; index[it.id] = it;
     }
   }
   return catalog;
@@ -429,6 +496,87 @@ function bookStats(b) {
   return s;
 }
 
+// Totals over every visible question: done, easy, review, and done since the start of this week.
+function overallStats() {
+  cat();
+  const ws = weekStart();
+  const s = { total: 0, done: 0, easy: 0, review: 0, week: 0 };
+  for (const id of Object.keys(index)) {
+    s.total++;
+    const r = data.items[id];
+    if (!r || !r.status) continue;
+    s.done++;
+    if (r.status === "review") s.review++; else s.easy++;
+    if (r.date && r.date >= ws) s.week++;
+  }
+  return s;
+}
+
+/* =====================================================================
+   Topics: built-in list (config) + topics she created (saved in data.customTopics)
+   ===================================================================== */
+function allTopics() { return TOPICS.concat(data.customTopics); }
+function isCustomTopic(t) { return data.customTopics.indexOf(t) >= 0; }
+function sameTopic(a, b) { return a.toLocaleLowerCase() === b.toLocaleLowerCase(); }
+function findTopic(name) { return allTopics().find(function (t) { return sameTopic(t, name); }) || ""; }
+
+// Adds a topic (or returns the existing one with the same name). Returns "" if the name is empty.
+function addCustomTopic(name) {
+  name = cleanTopicName(name);
+  if (!name) return "";
+  const have = findTopic(name);
+  if (have) return have;
+  data.customTopics.push(name);
+  save();
+  return name;
+}
+// How many questions (with a saved record) and chapters use a topic.
+function topicUse(name) {
+  let q = 0, c = 0;
+  for (const k of Object.keys(data.items)) if (data.items[k].topic === name) q++;
+  for (const b of data.customBooks) for (const ch of b.chapters) if (ch.topic === name) c++;
+  return { q: q, c: c };
+}
+// Changes the topic name on every question and chapter. Used by rename and merge.
+function rewriteTopic(from, to) {
+  for (const k of Object.keys(data.items)) if (data.items[k].topic === from) data.items[k].topic = to;
+  for (const b of data.customBooks) for (const ch of b.chapters) if (ch.topic === from) ch.topic = to;
+  if (reviewTopic === from) reviewTopic = to;
+}
+// Returns an error text, or "" on success.
+function renameTopic(from, to) {
+  to = cleanTopicName(to);
+  if (!isCustomTopic(from)) return "אפשר לשנות שם רק לנושא שנוסף באפליקציה.";
+  if (!to) return "יש להזין שם לנושא.";
+  const clash = findTopic(to);
+  if (clash && clash !== from) return "כבר יש נושא בשם הזה. אפשר למזג אליו במקום.";
+  data.customTopics[data.customTopics.indexOf(from)] = to;
+  rewriteTopic(from, to);
+  save(); invalidate();
+  return "";
+}
+// Merges a custom topic into another topic: its questions and chapters move there, then the name disappears.
+function mergeTopic(from, to) {
+  if (!isCustomTopic(from) || !to || from === to || allTopics().indexOf(to) < 0) return "יש לבחור נושא ליעד המיזוג.";
+  rewriteTopic(from, to);
+  data.customTopics = data.customTopics.filter(function (t) { return t !== from; });
+  save(); invalidate();
+  return "";
+}
+
+// Per topic: how many done questions, split into easy and needs-review. "" = no topic chosen.
+function topicStats() {
+  cat();
+  const m = {};
+  const get = function (t) { return m[t] || (m[t] = { easy: 0, review: 0 }); };
+  for (const id of Object.keys(index)) {
+    const r = data.items[id];
+    if (!r || !r.status) continue;
+    get(topicOf(index[id]))[r.status === "review" ? "review" : "easy"]++;
+  }
+  return m;
+}
+
 /* =====================================================================
    Changing records
    ===================================================================== */
@@ -437,6 +585,26 @@ function setStatus(id, status) {
   if (status === "none") { delete r.status; delete r.date; }
   else if (r.status !== status) { r.status = status; r.date = today(); }
   commitRecord(id, r);
+}
+function allDone(items) {
+  return items.length > 0 && items.every(function (it) { const r = data.items[it.id]; return r && r.status; });
+}
+// Marks a question and returns a short, calm message for the student.
+// A bigger message appears only when this mark completes a whole exam / chapter.
+function markWithFeedback(id, status) {
+  const it = itemById(id);
+  const unitItems = it.unit.groups.reduce(function (a, g) { return a.concat(g.items); }, []);
+  const wasUnit = allDone(unitItems), wasGroup = allDone(it.group.items);
+  setStatus(id, status);
+  if (status === "none") return "";
+  const book = findBook(it.bookId);
+  if (!wasUnit && allDone(unitItems)) {
+    return { done: true, text: book.kind === "exams" ? "סיימת את " + it.unit.title + " – כל הכבוד על ההתמדה. אפשר לנשום עמוק." : "סיימת את " + it.unit.title + " – עבודה יפה. אפשר לקחת הפסקה." };
+  }
+  if (!wasGroup && it.group.name && allDone(it.group.items)) {
+    return { done: true, text: "סיימת את " + it.group.name + " – עוד צעד קטן קדימה." };
+  }
+  return { done: false, text: status === "easy" ? "נשמר. יופי – שאלה קלה." : "נשמר. מעולה שסימנת, תחזרי אליה בהמשך." };
 }
 function setTopic(id, topic) {
   const r = data.items[id] || {};
@@ -465,6 +633,8 @@ let sheetId = null;
 let flash = "";
 let pending = null;       // confirm dialog
 let reviewTopic = "";
+let sheetMsg = null;       // calm message shown inside the sheet after marking
+let newTopicMode = false;  // sheet: typing a new topic name
 let lastViewKey = "";
 
 function nav(v) { stack.push(v); flash = ""; render(true); }
@@ -484,12 +654,12 @@ function bannersHtml() {
 }
 
 function progressCard(attrs, title, s, extra) {
-  const pct = s.total ? Math.round(100 * s.done / s.total) : 0;
+  const pe = s.total ? 100 * (s.done - s.review) / s.total : 0, pr = s.total ? 100 * s.review / s.total : 0;
   return '<button class="card" ' + attrs + ">" +
     "<h3>" + esc(title) + "</h3>" +
     '<div class="meta"><span>' + (s.total ? s.done + " מתוך " + s.total + " סומנו" : "אין עדיין שאלות") + "</span>" +
     (s.review ? '<span class="badge">' + s.review + " לחזרה</span>" : "") + "</div>" +
-    '<div class="bar"><i style="width:' + pct + '%"></i></div>' + (extra || "") + "</button>";
+    '<div class="bar"><i style="width:' + pe + '%"></i><i class="r" style="width:' + pr + '%"></i></div>' + (extra || "") + "</button>";
 }
 
 function homeView() {
@@ -498,9 +668,50 @@ function homeView() {
   if (anyData && (!data.lastExport || daysSince(data.lastExport) > 14)) {
     h += '<div class="banner">לא בוצע גיבוי כבר זמן מה. אפשר לגבות במסך ההגדרות, תחת "גיבוי".</div>';
   }
+  h += summaryHtml();
   h += "<h2>הספרים</h2>";
   for (const b of cat()) {
     h += progressCard('data-a="openBook" data-id="' + esc(b.id) + '"', b.name, bookStats(b));
+  }
+  h += topicProgressHtml();
+  return h;
+}
+
+// Top card: progress ring over all questions, and how many she marked this week. Nothing else.
+function summaryHtml() {
+  const s = overallStats();
+  const pct = s.total ? Math.round(100 * s.done / s.total) : 0;
+  const C = 2 * Math.PI * 38;
+  const msg = s.week
+    ? "השבוע סימנת " + (s.week === 1 ? "שאלה אחת" : s.week + " שאלות")
+    : "השבוע עוד לא סימנת שאלות. שאלה אחת מספיקה כדי להתחיל.";
+  return '<div class="summary"><div class="ring"><svg viewBox="0 0 92 92" aria-hidden="true">' +
+    '<circle class="ring-bg" cx="46" cy="46" r="38" fill="none" stroke-width="9"></circle>' +
+    '<circle class="ring-fg" cx="46" cy="46" r="38" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pct / 100)).toFixed(1) + '"></circle></svg>' +
+    "<b>" + pct + "%</b></div><div>" +
+    '<div class="big">' + s.done + " מתוך " + s.total + " שאלות</div>" +
+    '<div class="small">' + esc(msg) + "</div>" +
+    '<div class="pills"><span class="pill">קלות: ' + s.easy + '</span><span class="pill">לחזרה: ' + s.review + "</span></div></div></div>";
+}
+
+// Progress by topic: for each topic, done questions split into easy and needs review.
+function topicProgressHtml() {
+  const st = topicStats();
+  const names = allTopics();
+  if (st[""]) names.push("");
+  let max = 0, any = false;
+  for (const t of names) { const x = st[t]; if (x) { any = true; max = Math.max(max, x.easy + x.review); } }
+  let h = "<h2>התקדמות לפי נושא</h2>";
+  if (!any) return h + '<p class="muted">אחרי שתסמני שאלות ותבחרי להן נושא, כאן יופיע המצב בכל נושא.</p>';
+  h += '<p class="muted">כמה שאלות נעשו בכל נושא, ומתוכן כמה קלות וכמה לחזרה.</p>';
+  for (const t of names) {
+    const x = st[t] || { easy: 0, review: 0 }, n = x.easy + x.review;
+    const label = t || "ללא נושא";
+    const bar = '<div class="bar"><i style="width:' + (max ? 100 * x.easy / max : 0) + '%"></i><i class="r" style="width:' + (max ? 100 * x.review / max : 0) + '%"></i></div>';
+    const body = '<div class="tt"><span>' + esc(label) + "</span><span>" + (n ? n + " נעשו" : "עדיין לא") + "</span></div>" + (n ? bar : "") +
+      (n ? '<div class="tm"><span class="e">קלות: ' + x.easy + '</span><span class="r">לחזרה: ' + x.review + "</span></div>" : "");
+    if (x.review && t) h += '<button class="trow" data-a="topicReview" data-t="' + esc(t) + '">' + body + "</button>";
+    else h += '<div class="trow' + (n ? "" : " zero") + '">' + body + "</div>";
   }
   return h;
 }
@@ -559,7 +770,7 @@ function reviewView() {
   list.sort(function (a, b) { return String(a.r.date || "").localeCompare(String(b.r.date || "")); });
   let h = bannersHtml();
   h += '<label class="f">סינון לפי נושא<select data-f="reviewTopic"><option value="">כל הנושאים</option>' +
-    TOPICS.map(function (t) { return '<option value="' + esc(t) + '"' + (t === reviewTopic ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("") +
+    allTopics().map(function (t) { return '<option value="' + esc(t) + '"' + (t === reviewTopic ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("") +
     "</select></label>";
   h += '<h2>' + list.length + " שאלות לחזרה (הישנות קודם)</h2>";
   if (!list.length) h += '<div class="empty">אין שאלות שסומנו "לחזור"' + (reviewTopic ? " בנושא הזה" : "") + ".</div>";
@@ -595,18 +806,29 @@ function settingsView() {
   }
   h += '<label class="f">שם ספר חדש<input type="text" id="newBookName" placeholder="למשל: שם הספר"></label>' +
     '<button class="btn primary" data-a="addBook">הוספת ספר שאלות</button></div>';
+  h += "<h2>נושאים</h2>";
+  h += '<div class="card"><p class="muted" style="margin-top:0">נושאים שהוספת בעצמך נשמרים בגיבוי ומופיעים בתפריט הנושאים, בסינון "לחזרה" ובהתקדמות לפי נושא. אפשר לשנות שם או למזג נושא לנושא אחר. לא מוחקים נושאים, כדי שלא יאבדו שאלות.</p>';
+  for (const t of data.customTopics) {
+    const u = topicUse(t);
+    h += '<div class="qrow"><span><b>' + esc(t) + '</b><br><span class="muted">' + u.q + " שאלות" + (u.c ? " · " + u.c + " פרקים" : "") + '</span></span><span class="acts">' +
+      '<button class="btn small" data-a="renameTopic" data-t="' + esc(t) + '">שינוי שם</button>' +
+      '<button class="btn small" data-a="mergeTopic" data-t="' + esc(t) + '">מיזוג</button></span></div>';
+  }
+  if (!data.customTopics.length) h += '<p class="muted">עדיין לא הוספת נושאים משלך. אפשר להוסיף כאן, או מתוך חלון הסימון של שאלה.</p>';
+  h += '<label class="f">נושא חדש<input type="text" id="newTopicSettings" maxlength="60" placeholder="שם הנושא"></label>' +
+    '<button class="btn primary" data-a="addTopicSettings">הוספת נושא</button></div>';
   const ps = persistState === true ? "הנתונים מוגנים מפני ניקוי אוטומטי של הדפדפן." :
     persistState === false ? "הדפדפן עדיין לא סימן את הנתונים כמוגנים. התקנה למסך הבית ושימוש רגיל בדרך כלל מסדרים את זה. הגיבוי חשוב במיוחד." : "";
   h += '<p class="muted" style="text-align:center;margin-top:20px">גרסת נתונים ' + DATA_VERSION + " · " + n + " רשומות שמורות" + (ps ? "<br>" + esc(ps) : "") + "</p>";
   return h;
 }
 
-function topicOptions(selected) {
-  const list = TOPICS.slice();
+function topicOptions(selected, withNew) {
+  const list = allTopics();
   if (selected && list.indexOf(selected) < 0) list.push(selected);
   return '<option value="">ללא נושא</option>' + list.map(function (t) {
     return '<option value="' + esc(t) + '"' + (t === selected ? " selected" : "") + ">" + esc(t) + "</option>";
-  }).join("");
+  }).join("") + (withNew ? '<option value="__new__">＋ נושא חדש…</option>' : "");
 }
 
 function findCustom(id) { return data.customBooks.find(function (b) { return b.id === id; }); }
@@ -662,9 +884,14 @@ function sheetHtml() {
   let h = '<div class="backdrop" data-a="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true">';
   h += "<h3>" + esc(it.full) + "</h3>";
   h += '<div class="stbtns">' + btn("none") + btn("easy") + btn("review") + "</div>";
+  if (sheetMsg && sheetMsg.text) h += '<div class="fb' + (sheetMsg.done ? " done" : "") + '" role="status">' + esc(sheetMsg.text) + "</div>";
   if (r.status && r.date) h += '<p class="muted" style="margin:8px 0 0">סומן ב-' + esc(fmtDate(r.date)) + "</p>";
   if (it.fixedTopic) h += '<label class="f">נושא<div style="margin-top:4px"><span class="tag">' + esc(it.fixedTopic) + "</span></div></label>";
-  else h += '<label class="f">נושא<select data-f="topic">' + topicOptions(r.topic || "") + "</select></label>";
+  else if (newTopicMode) {
+    h += '<label class="f" for="newTopicIn">נושא חדש</label><div class="newtopic"><input type="text" id="newTopicIn" maxlength="60" placeholder="שם הנושא" autocomplete="off">' +
+      '<button class="btn small primary" data-a="saveNewTopic">הוספה</button><button class="btn small" data-a="cancelNewTopic">ביטול</button></div>';
+    if (sheetMsg && sheetMsg.err) h += '<p class="err">' + esc(sheetMsg.err) + "</p>";
+  } else h += '<label class="f">נושא<select data-f="topic">' + topicOptions(r.topic || "", true) + "</select></label>";
   h += '<label class="f">הערה<textarea data-f="note" rows="2" placeholder="לא חובה">' + esc(r.note || "") + "</textarea></label>";
   h += '<button class="btn primary" data-a="closeSheet">סגירה</button></div>';
   return h;
@@ -672,7 +899,11 @@ function sheetHtml() {
 
 function confirmHtml() {
   if (!pending) return "";
-  return '<div class="dlg-back"></div><div class="dlg" role="alertdialog"><p>' + esc(pending.text) + '</p><div class="two" style="margin-top:12px">' +
+  let extra = "";
+  if (pending.input != null) extra = '<input type="text" id="dlgIn" maxlength="60" value="' + esc(pending.input) + '">';
+  if (pending.select) extra = '<select id="dlgSel">' + pending.select.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + "</option>"; }).join("") + "</select>";
+  if (pending.err) extra += '<p class="err">' + esc(pending.err) + "</p>";
+  return '<div class="dlg-back"></div><div class="dlg" role="alertdialog"><p>' + esc(pending.text) + "</p>" + extra + '<div class="two" style="margin-top:12px">' +
     '<button class="btn" style="margin:0" data-a="confirmNo">ביטול</button>' +
     '<button class="btn primary' + (pending.danger ? " danger" : "") + '" style="margin:0" data-a="confirmYes">' + esc(pending.ok) + "</button></div></div>";
 }
@@ -862,11 +1093,47 @@ document.addEventListener("click", function (e) {
     case "tab": tab(el.dataset.t); break;
     case "openBook": nav({ n: "book", b: el.dataset.id }); break;
     case "openUnit": nav({ n: "unit", b: el.dataset.b, u: el.dataset.u }); break;
-    case "openSheet": sheetId = el.dataset.id; render(); break;
-    case "closeSheet": sheetId = null; render(); break;
-    case "setStatus": setStatus(sheetId, el.dataset.s); askPersist(); render(); break;
+    case "openSheet": sheetId = el.dataset.id; sheetMsg = null; newTopicMode = false; render(); break;
+    case "closeSheet": sheetId = null; sheetMsg = null; newTopicMode = false; render(); break;
+    case "setStatus": {
+      const res = markWithFeedback(sheetId, el.dataset.s);
+      sheetMsg = res || null;
+      if (res && res.done) flash = res.text;   // stays visible on the exam / chapter screen after the sheet closes
+      askPersist(); render(); break;
+    }
+    case "saveNewTopic": saveNewTopic(); break;
+    case "cancelNewTopic": newTopicMode = false; sheetMsg = null; render(); break;
+    case "topicReview": reviewTopic = el.dataset.t; tab("review"); break;
+    case "addTopicSettings": {
+      const inp = document.getElementById("newTopicSettings");
+      const had = findTopic(inp.value);
+      const t = addCustomTopic(inp.value);
+      flash = !t ? "יש להזין שם לנושא." : had ? "הנושא \"" + t + "\" כבר קיים." : "הנושא \"" + t + "\" נוסף.";
+      render(); break;
+    }
+    case "renameTopic": {
+      const from = el.dataset.t;
+      pending = { text: "שינוי שם לנושא \"" + from + "\". השם החדש יופיע בכל השאלות שסומנו בנושא הזה.", ok: "שמירה", input: from,
+        onOk: function (v) { const err = renameTopic(from, v); if (err) return err; flash = "שם הנושא שונה."; } };
+      render(); break;
+    }
+    case "mergeTopic": {
+      const from = el.dataset.t, u = topicUse(from);
+      pending = { text: "מיזוג הנושא \"" + from + "\" לתוך נושא אחר: " + u.q + " שאלות" + (u.c ? " ו-" + u.c + " פרקים" : "") + " יעברו לנושא שתבחרי, והשם \"" + from + "\" ייעלם מהרשימה.",
+        ok: "מיזוג", select: allTopics().filter(function (t) { return t !== from; }),
+        onOk: function (v) { const err = mergeTopic(from, v); if (err) return err; flash = "הנושאים מוזגו."; } };
+      render(); break;
+    }
     case "confirmNo": pending = null; render(); break;
-    case "confirmYes": { const p = pending; pending = null; if (p && p.onOk) p.onOk(); render(true); break; }
+    case "confirmYes": {
+      const p = pending;
+      let val = "";
+      const inp = document.getElementById("dlgIn") || document.getElementById("dlgSel");
+      if (inp) val = inp.value;
+      const err = p && p.onOk ? p.onOk(val) : null;
+      if (typeof err === "string" && err) { p.err = err; render(); break; }
+      pending = null; render(true); break;
+    }
     case "shareFile": shareFile(); break;
     case "exportFile": exportFile(); break;
     case "exportCopy": exportCopy(); break;
@@ -909,7 +1176,10 @@ document.addEventListener("click", function (e) {
 document.addEventListener("change", function (e) {
   const el = e.target, f = el.dataset && el.dataset.f;
   if (!f) return;
-  if (f === "topic") { setTopic(sheetId, el.value); render(); }
+  if (f === "topic") {
+    if (el.value === "__new__") { newTopicMode = true; sheetMsg = null; render(); const ni = document.getElementById("newTopicIn"); if (ni) ni.focus(); }
+    else { setTopic(sheetId, el.value); render(); }
+  }
   else if (f === "reviewTopic") { reviewTopic = el.value; render(); }
   else if (f === "bookName") {
     const cb = findCustom(el.dataset.id);
@@ -928,6 +1198,25 @@ document.addEventListener("change", function (e) {
     rd.onerror = function () { flash = "לא הצלחתי לקרוא את הקובץ."; render(); };
     rd.readAsText(file);
   }
+});
+
+// Saves a topic typed in the sheet and puts it on the question.
+function saveNewTopic() {
+  const inp = document.getElementById("newTopicIn");
+  const t = addCustomTopic(inp ? inp.value : "");
+  if (!t) { sheetMsg = { err: "יש להזין שם לנושא." }; render(); const ni = document.getElementById("newTopicIn"); if (ni) ni.focus(); return; }
+  setTopic(sheetId, t);
+  newTopicMode = false;
+  sheetMsg = { text: "הנושא \"" + t + "\" נשמר ונבחר." };
+  render();
+}
+
+// Enter confirms the new-topic box and the rename dialog.
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Enter") return;
+  if (e.target.id === "newTopicIn") { e.preventDefault(); saveNewTopic(); }
+  else if (e.target.id === "newTopicSettings") { e.preventDefault(); const b = document.querySelector('[data-a="addTopicSettings"]'); if (b) b.click(); }
+  else if (e.target.id === "dlgIn") { e.preventDefault(); const b = document.querySelector('[data-a="confirmYes"]'); if (b) b.click(); }
 });
 
 document.addEventListener("input", function (e) {

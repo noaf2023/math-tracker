@@ -188,6 +188,16 @@ const EXAM_BOOKS = [
   { id: "arch", name: "ארכימדס", exams: 23, template: "T2027", overrides: {} }
 ];
 
+// Question books that a brand-new, empty app starts with (structure only: names and numbers,
+// never question text or progress). Same format as data.customBooks. Existing saved data and
+// restored backups are not touched by this.
+const SEED_CUSTOM_BOOKS = [
+  { id: "b1", name: "100.", nextChapterId: 3, chapters: [
+    { id: "c1", name: "סשן 1", topic: "", questions: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return { n: n, sections: 1, hidden: false }; }) },
+    { id: "c2", name: "סשן 2", topic: "", questions: [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return { n: n, sections: 0, hidden: false }; }) }
+  ] }
+];
+
 // Data migrations: MIGRATIONS[n] converts saved data from version n to n+1.
 const MIGRATIONS = {
   // 1: function (d) { /* change d here */ d.version = 2; return d; }
@@ -225,8 +235,16 @@ function daysSince(iso) {
 let storageOK = true;
 let loadProblem = "";
 
-function freshData() {
+// Empty data with no books. Used as the base when cleaning loaded or imported data.
+function blankData() {
   return { app: "bagrut-tracker", version: DATA_VERSION, items: {}, customBooks: [], nextBookId: 1, lastExport: null };
+}
+// What a brand-new app starts with: blank data plus the built-in question books.
+function freshData() {
+  const d = blankData();
+  d.customBooks = JSON.parse(JSON.stringify(SEED_CUSTOM_BOOKS));
+  d.nextBookId = d.customBooks.length + 1;
+  return d;
 }
 
 function migrate(d) {
@@ -243,7 +261,7 @@ function migrate(d) {
 // Cleans loaded or imported data. Only fields listed here are kept, so when the
 // saved format gains a field, add it here too (and raise DATA_VERSION + add a migration).
 function normalize(d) {
-  const out = freshData();
+  const out = blankData();
   if (d.items && typeof d.items === "object") {
     for (const k of Object.keys(d.items)) {
       const v = d.items[k];

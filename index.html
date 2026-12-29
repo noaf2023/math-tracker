@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תרגול לבגרות – מתמטיקה 5 יח״ל</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3454d1">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root {
+  --bg: #f4f6fb; --card: #ffffff; --ink: #1c2333; --muted: #667089; --line: #dfe3ee;
+  --accent: #3454d1; --accent-bg: #e8edff;
+  --easy: #2b8a3e; --easy-bg: #e3f6e8;
+  --review: #d9480f; --review-bg: #ffe9dc;
+  --none-bg: #eceff6; --part-bg: #fff3bf;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Hebrew", "Arial Hebrew", Arial, sans-serif;
+  font-size: 17px; line-height: 1.4;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+body.locked { overflow: hidden; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+header {
+  position: sticky; top: 0; z-index: 5; background: var(--card);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px; min-height: 56px;
+}
+header h1 { font-size: 19px; margin: 0; flex: 1; font-weight: 700; }
+.back {
+  border: 1px solid var(--line); background: var(--card); border-radius: 10px;
+  min-height: 40px; padding: 0 12px; font-weight: 600; color: var(--accent);
+}
+main { padding: 12px; max-width: 720px; margin: 0 auto; }
+h2 { font-size: 17px; margin: 18px 0 8px; color: var(--muted); font-weight: 700; }
+.muted { color: var(--muted); font-size: 15px; }
+
+.card {
+  display: block; width: 100%; text-align: start; background: var(--card);
+  border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 0 0 10px;
+}
+button.card { min-height: 64px; }
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.bar { height: 8px; background: var(--none-bg); border-radius: 6px; overflow: hidden; margin-top: 8px; }
+.bar > i { display: block; height: 100%; background: var(--easy); }
+.meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
+.badge { background: var(--review-bg); color: var(--review); border-radius: 999px; padding: 1px 10px; font-weight: 700; font-size: 14px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; }
+.cell {
+  position: relative; aspect-ratio: 1 / 1; min-height: 52px; border-radius: 12px;
+  border: 2px solid transparent; font-weight: 700; font-size: 18px; background: var(--none-bg);
+}
+.cell.part { background: var(--part-bg); }
+.cell.all { background: var(--easy-bg); border-color: var(--easy); }
+.cell.rev::after {
+  content: ""; position: absolute; top: 5px; inset-inline-start: 5px;
+  width: 11px; height: 11px; border-radius: 50%; background: var(--review);
+}
+.legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-inline-end: 5px; vertical-align: -1px; background: var(--none-bg); }
+.legend .l-part::before { background: var(--part-bg); }
+.legend .l-all::before { background: var(--easy-bg); outline: 2px solid var(--easy); outline-offset: -2px; }
+.legend .l-rev::before { background: var(--review); border-radius: 50%; }
+
+.group-title { font-size: 15px; color: var(--muted); font-weight: 700; margin: 16px 2px 6px; }
+.row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+  text-align: start; background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 14px; min-height: 58px; margin-bottom: 8px;
+}
+.row .rl { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.row .rl b { font-weight: 700; }
+.tag { font-size: 13px; color: var(--accent); background: var(--accent-bg); border-radius: 6px; padding: 0 7px; align-self: flex-start; }
+.sub { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60vw; }
+.chip { border-radius: 999px; padding: 4px 12px; font-size: 15px; font-weight: 700; background: var(--none-bg); color: var(--muted); white-space: nowrap; }
+.chip.easy { background: var(--easy-bg); color: var(--easy); }
+.chip.review { background: var(--review-bg); color: var(--review); }
+
+nav.tabs {
+  position: fixed; bottom: 0; inset-inline: 0; z-index: 6; background: var(--card);
+  border-top: 1px solid var(--line); display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+nav.tabs button { flex: 1; border: 0; background: none; min-height: 62px; font-size: 15px; font-weight: 600; color: var(--muted); }
+nav.tabs button.on { color: var(--accent); background: var(--accent-bg); }
+nav.tabs .ico { display: block; font-size: 20px; line-height: 1.1; }
+
+.backdrop { position: fixed; inset: 0; background: rgba(20, 26, 40, .45); z-index: 20; }
+.sheet {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 21; background: var(--card);
+  border-radius: 20px 20px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+  max-height: 88vh; overflow: auto; max-width: 720px; margin: 0 auto;
+  box-shadow: 0 -8px 30px rgba(0,0,0,.2);
+}
+.sheet h3 { margin: 4px 0 12px; font-size: 18px; }
+.stbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stbtns button {
+  min-height: 62px; border-radius: 12px; border: 2px solid var(--line); background: var(--card);
+  font-weight: 700; font-size: 15px; padding: 4px;
+}
+.stbtns button.on.none { background: var(--none-bg); border-color: var(--muted); }
+.stbtns button.on.easy { background: var(--easy-bg); border-color: var(--easy); color: var(--easy); }
+.stbtns button.on.review { background: var(--review-bg); border-color: var(--review); color: var(--review); }
+label.f { display: block; margin-top: 12px; font-weight: 600; font-size: 15px; }
+select, input[type=text], input[type=number], textarea {
+  width: 100%; margin-top: 4px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; min-height: 46px;
+}
+textarea { resize: vertical; }
+
+.btn {
+  display: block; width: 100%; min-height: 50px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card); font-weight: 700; margin-top: 10px; padding: 8px 12px;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.danger { color: var(--review); border-color: var(--review); }
+.btn.small { min-height: 40px; width: auto; display: inline-block; margin: 0; padding: 4px 12px; font-size: 15px; }
+.inline { display: flex; gap: 8px; align-items: flex-end; }
+.inline > * { flex: 1; }
+.inline > .btn { flex: 0 0 auto; width: auto; margin-top: 0; }
+.banner { background: #fff4e0; border: 1px solid #ffd08a; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 15px; }
+.banner.bad { background: #ffe3e3; border-color: #ffa8a8; }
+.banner.ok { background: var(--easy-bg); border-color: #8fd19e; }
+.empty { text-align: center; color: var(--muted); padding: 28px 10px; }
+.qrow { display: flex; align-items: center; gap: 8px; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; margin-bottom: 6px; }
+.qrow.hid { opacity: .55; }
+.qrow .acts { display: flex; gap: 6px; }
+.dlg { position: fixed; z-index: 30; inset-inline: 16px; top: 22vh; background: var(--card); border-radius: 16px; padding: 18px; max-width: 460px; margin: 0 auto; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.dlg-back { position: fixed; inset: 0; background: rgba(20,26,40,.55); z-index: 29; }
+.dlg p { margin: 0 0 6px; }
+.dlg .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+textarea.json { direction: ltr; font-family: ui-monospace, Menlo, monospace; font-size: 12px; min-height: 110px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="overlay"></div>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   CONFIG  –  the only part that normally needs editing
+   ===================================================================== */
+
+// Saved-data format version. Raise it when the saved format changes and
+// add a migration in MIGRATIONS below, so old data is converted, never lost.
+const DATA_VERSION = 1;
+const STORAGE_KEY = "bagrutTracker";
+
+// Topics the student can pick for a question (editable).
+const TOPICS = [
+  "אינדוקציה",
+  "סדרות",
+  "הסתברות",
+  "גאומטריה",
+  "טריגונומטריה במישור",
+  "חקירת פונקציות ושטחים (פולינומים, שורש, רציונליות)",
+  "פונקציות טריגונומטריות",
+  "בעיות קיצון",
+  "שאלה קצרה מעורבת"
+];
+
+// Exam structures. "sections: 4" means question 1 is split into 4 sections (א–ד).
+const TEMPLATES = {
+  T2027: {
+    chapters: [
+      { name: "פרק ראשון – שאלות קצרות", questions: [{ q: 1, sections: 4 }] },
+      { name: "פרק שני – הסתברות, סדרות ואינדוקציה", questions: [{ q: 2 }, { q: 3 }] },
+      { name: "פרק שלישי – גאומטריה וטריגונומטריה", questions: [{ q: 4 }, { q: 5 }] },
+      { name: "פרק רביעי – חשבון דיפרנציאלי ואינטגרלי", questions: [{ q: 6 }, { q: 7 }, { q: 8 }] }
+    ]
+  }
+  // Another structure can be added here, for example T2023, and then used
+  // for one exam through "overrides" below.
+};
+
+// Exam books. exams = how many exams. overrides = { examNumber: "TemplateName" }.
+const EXAM_BOOKS = [
+  { id: "geva", name: "יואל גבע", exams: 26, template: "T2027", overrides: {} },
+  { id: "arch", name: "ארכימדס", exams: 23, template: "T2027", overrides: {} }
+];
+
+// Data migrations: MIGRATIONS[n] converts saved data from version n to n+1.
+const MIGRATIONS = {
+  // 1: function (d) { /* change d here */ d.version = 2; return d; }
+};
+
+/* =====================================================================
+   Helpers
+   ===================================================================== */
+const LETTERS_HEB = ["א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט", "י"];
+const LETTERS_KEY = "abcdefghij";
+const STATUS_TEXT = { none: "לא נעשתה", easy: "נעשתה – קלה", review: "נעשתה – לחזור" };
+const CHIP_TEXT = { easy: "קלה", review: "לחזור" };
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function today() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function fmtDate(iso) {
+  const p = String(iso).split("-");
+  return p.length === 3 ? (+p[2]) + "." + (+p[1]) + "." + p[0] : iso;
+}
+function daysSince(iso) {
+  const t = Date.parse(iso);
+  return isNaN(t) ? Infinity : (Date.now() - t) / 86400000;
+}
+
+/* =====================================================================
+   Saved data: load, migrate, normalize, save
+   ===================================================================== */
+let storageOK = true;
+let loadProblem = "";
+
+function freshData() {
+  return { app: "bagrut-tracker", version: DATA_VERSION, items: {}, customBooks: [], nextBookId: 1, lastExport: null };
+}
+
+function migrate(d) {
+  if (!d || typeof d !== "object" || typeof d.version !== "number") throw new Error("not-our-data");
+  if (d.version > DATA_VERSION) throw new Error("newer-version");
+  while (d.version < DATA_VERSION) {
+    const fn = MIGRATIONS[d.version];
+    if (!fn) throw new Error("no-migration");
+    d = fn(d);
+  }
+  return d;
+}
+
+// Cleans loaded or imported data. Only fields listed here are kept, so when the
+// saved format gains a field, add it here too (and raise DATA_VERSION + add a migration).
+function normalize(d) {
+  const out = freshData();
+  if (d.items && typeof d.items === "object") {
+    for (const k of Object.keys(d.items)) {
+      const v = d.items[k];
+      if (!v || typeof v !== "object") continue;
+      const r = {};
+      if (v.status === "easy" || v.status === "review") r.status = v.status;
+      if (typeof v.topic === "string" && v.topic) r.topic = v.topic;
+      if (typeof v.date === "string" && v.date) r.date = v.date;
+      if (typeof v.note === "string" && v.note) r.note = v.note;
+      if (Object.keys(r).length) out.items[k] = r;
+    }
+  }
+  if (Array.isArray(d.customBooks)) {
+    for (const b of d.customBooks) {
+      if (!b || typeof b.id !== "string" || typeof b.name !== "string") continue;
+      const nb = { id: b.id, name: b.name, nextChapterId: Math.max(1, parseInt(b.nextChapterId, 10) || 1), chapters: [] };
+      for (const c of Array.isArray(b.chapters) ? b.chapters : []) {
+        if (!c || typeof c.id !== "string") continue;
+        const nc = { id: c.id, name: String(c.name || ""), topic: typeof c.topic === "string" ? c.topic : "", questions: [] };
+        for (const q of Array.isArray(c.questions) ? c.questions : []) {
+          const n = parseInt(q && q.n, 10);
+          if (!(n > 0)) continue;
+          nc.questions.push({ n: n, sections: Math.min(10, Math.max(0, parseInt(q.sections, 10) || 0)), hidden: !!q.hidden });
+        }
+        nc.questions.sort(function (a, b) { return a.n - b.n; });
+        nb.chapters.push(nc);
+      }
+      out.customBooks.push(nb);
+    }
+  }
+  out.nextBookId = Math.max(parseInt(d.nextBookId, 10) || 1, out.customBooks.length + 1);
+  out.lastExport = typeof d.lastExport === "string" ? d.lastExport : null;
+  return out;
+}
+
+function loadData() {
+  let raw = null;
+  try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { storageOK = false; return freshData(); }
+  if (!raw) return freshData();
+  try {
+    return normalize(migrate(JSON.parse(raw)));
+  } catch (e) {
+    // Never overwrite something we could not read: keep a copy under another key.
+    try { localStorage.setItem(STORAGE_KEY + ".unreadable." + Date.now(), raw); } catch (e2) {}
+    loadProblem = "הנתונים השמורים בדפדפן לא נקראו (" + e.message + "). עותק שלהם נשמר בצד. מתחילים מחדש.";
+    return freshData();
+  }
+}
+
+let data = loadData();
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    storageOK = true;
+  } catch (e) {
+    storageOK = false;
+  }
+}
+
+/* =====================================================================
+   Persistent storage: asks the browser not to clear our saved data when
+   the phone is low on space. Chrome decides silently, with no prompt.
+   ===================================================================== */
+let persistState = null;   // null = unknown, true = protected, false = not protected
+
+function refreshPersist() {
+  if (!(navigator.storage && navigator.storage.persisted)) return;
+  navigator.storage.persisted().then(function (p) {
+    if (p !== persistState) { persistState = p; if (cur().n === "settings") render(); }
+  }, function () {});
+}
+function askPersist() {
+  if (!(navigator.storage && navigator.storage.persist)) return;
+  if (persistState === true) return;
+  navigator.storage.persist().then(function (p) {
+    if (p !== persistState) { persistState = p; if (cur().n === "settings") render(); }
+  }, function () {});
+}
+
+/* =====================================================================
+   Catalog: the list of every book, unit and question (built from config + saved custom books)
+   ===================================================================== */
+let catalog = null;
+let index = null;
+
+function mkItem(id, label, full, fixedTopic) {
+  return { id: id, label: label, full: full, fixedTopic: fixedTopic || "" };
+}
+
+function buildCatalog() {
+  const books = [];
+  for (const b of EXAM_BOOKS) {
+    const units = [];
+    for (let n = 1; n <= b.exams; n++) {
+      const tpl = TEMPLATES[(b.overrides && b.overrides[n]) || b.template];
+      const groups = tpl.chapters.map(function (ch) {
+        const items = [];
+        for (const q of ch.questions) {
+          if (q.sections) {
+            for (let i = 0; i < q.sections; i++) {
+              items.push(mkItem(b.id + ":" + n + ":" + q.q + LETTERS_KEY[i],
+                "שאלה " + q.q + " – סעיף " + LETTERS_HEB[i],
+                b.name + " · מבחן " + n + " · שאלה " + q.q + " סעיף " + LETTERS_HEB[i]));
+            }
+          } else {
+            items.push(mkItem(b.id + ":" + n + ":" + q.q, "שאלה " + q.q, b.name + " · מבחן " + n + " · שאלה " + q.q));
+          }
+        }
+        return { name: ch.name, items: items };
+      });
+      units.push({ key: String(n), title: "מבחן " + n, short: String(n), groups: groups });
+    }
+    books.push({ id: b.id, name: b.name, kind: "exams", units: units });
+  }
+  for (const cb of data.customBooks) {
+    const units = cb.chapters.map(function (ch) {
+      const items = [];
+      for (const q of ch.questions) {
+        if (q.hidden) continue;
+        const base = "custom:" + cb.id + ":" + ch.id + ":" + q.n;
+        if (q.sections > 0) {
+          for (let i = 0; i < q.sections; i++) {
+            items.push(mkItem(base + LETTERS_KEY[i], "שאלה " + q.n + " – סעיף " + LETTERS_HEB[i],
+              cb.name + " · " + ch.name + " · שאלה " + q.n + " סעיף " + LETTERS_HEB[i], ch.topic));
+          }
+        } else {
+          items.push(mkItem(base, "שאלה " + q.n, cb.name + " · " + ch.name + " · שאלה " + q.n, ch.topic));
+        }
+      }
+      return { key: ch.id, title: ch.name, short: ch.name, groups: [{ name: null, items: items }] };
+    });
+    books.push({ id: "custom:" + cb.id, name: cb.name, kind: "bank", units: units, customId: cb.id });
+  }
+  return books;
+}
+
+function cat() {
+  if (!catalog) {
+    catalog = buildCatalog();
+    index = {};
+    for (const b of catalog) for (const u of b.units) for (const g of u.groups) for (const it of g.items) {
+      it.bookId = b.id; it.unitKey = u.key; index[it.id] = it;
+    }
+  }
+  return catalog;
+}
+function invalidate() { catalog = null; index = null; }
+function findBook(id) { return cat().find(function (b) { return b.id === id; }); }
+function findUnit(book, key) { return book && book.units.find(function (u) { return u.key === key; }); }
+function itemById(id) { cat(); return index[id]; }
+
+function statsOf(groups) {
+  let total = 0, done = 0, review = 0;
+  for (const g of groups) for (const it of g.items) {
+    total++;
+    const r = data.items[it.id];
+    if (r && r.status) { done++; if (r.status === "review") review++; }
+  }
+  return { total: total, done: done, review: review };
+}
+function bookStats(b) {
+  const s = { total: 0, done: 0, review: 0 };
+  for (const u of b.units) { const x = statsOf(u.groups); s.total += x.total; s.done += x.done; s.review += x.review; }
+  return s;
+}
+
+/* =====================================================================
+   Changing records
+   ===================================================================== */
+function setStatus(id, status) {
+  let r = data.items[id] || {};
+  if (status === "none") { delete r.status; delete r.date; }
+  else if (r.status !== status) { r.status = status; r.date = today(); }
+  commitRecord(id, r);
+}
+function setTopic(id, topic) {
+  const r = data.items[id] || {};
+  if (topic) r.topic = topic; else delete r.topic;
+  commitRecord(id, r);
+}
+function setNote(id, note) {
+  const r = data.items[id] || {};
+  if (note) r.note = note; else delete r.note;
+  commitRecord(id, r);
+}
+function commitRecord(id, r) {
+  if (Object.keys(r).length) data.items[id] = r; else delete data.items[id];
+  save();
+}
+function topicOf(it) {
+  const r = data.items[it.id];
+  return it.fixedTopic || (r && r.topic) || "";
+}
+
+/* =====================================================================
+   Navigation state
+   ===================================================================== */
+let stack = [{ n: "home" }];
+let sheetId = null;
+let flash = "";
+let pending = null;       // confirm dialog
+let reviewTopic = "";
+let lastViewKey = "";
+
+function nav(v) { stack.push(v); flash = ""; render(true); }
+function back() { if (stack.length > 1) stack.pop(); flash = ""; render(true); }
+function tab(n) { stack = [{ n: n }]; flash = ""; render(true); }
+function cur() { return stack[stack.length - 1]; }
+
+/* =====================================================================
+   Screens
+   ===================================================================== */
+function bannersHtml() {
+  let h = "";
+  if (loadProblem) h += '<div class="banner bad">' + esc(loadProblem) + "</div>";
+  if (!storageOK) h += '<div class="banner bad">השמירה האוטומטית בדפדפן לא זמינה כרגע, לכן שינויים עלולים ללכת לאיבוד. מומלץ לייצא גיבוי בהגדרות.</div>';
+  if (flash) h += '<div class="banner ok">' + esc(flash) + "</div>";
+  return h;
+}
+
+function progressCard(attrs, title, s, extra) {
+  const pct = s.total ? Math.round(100 * s.done / s.total) : 0;
+  return '<button class="card" ' + attrs + ">" +
+    "<h3>" + esc(title) + "</h3>" +
+    '<div class="meta"><span>' + (s.total ? s.done + " מתוך " + s.total + " סומנו" : "אין עדיין שאלות") + "</span>" +
+    (s.review ? '<span class="badge">' + s.review + " לחזרה</span>" : "") + "</div>" +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div>' + (extra || "") + "</button>";
+}
+
+function homeView() {
+  let h = bannersHtml();
+  const anyData = Object.keys(data.items).length > 0;
+  if (anyData && (!data.lastExport || daysSince(data.lastExport) > 14)) {
+    h += '<div class="banner">לא בוצע גיבוי כבר זמן מה. אפשר לגבות במסך ההגדרות, תחת "גיבוי".</div>';
+  }
+  h += "<h2>הספרים</h2>";
+  for (const b of cat()) {
+    h += progressCard('data-a="openBook" data-id="' + esc(b.id) + '"', b.name, bookStats(b));
+  }
+  return h;
+}
+
+function bookView(bookId) {
+  const b = findBook(bookId);
+  if (!b) return '<div class="empty">הספר לא נמצא</div>';
+  let h = bannersHtml();
+  if (b.kind === "exams") {
+    h += '<div class="grid">';
+    for (const u of b.units) {
+      const s = statsOf(u.groups);
+      const cls = s.total && s.done === s.total ? "all" : (s.done ? "part" : "none");
+      h += '<button class="cell ' + cls + (s.review ? " rev" : "") + '" data-a="openUnit" data-b="' + esc(b.id) + '" data-u="' + esc(u.key) + '">' + esc(u.short) + "</button>";
+    }
+    h += "</div>";
+    h += '<div class="legend"><span>לא התחלתי</span><span class="l-part">חלקי</span><span class="l-all">הכול נעשה</span><span class="l-rev">יש שאלה לחזרה</span></div>';
+  } else {
+    if (!b.units.length) h += '<div class="empty">אין עדיין פרקים בספר הזה.<br>אפשר להוסיף בהגדרות ← "ספרי שאלות".</div>';
+    for (const u of b.units) {
+      h += progressCard('data-a="openUnit" data-b="' + esc(b.id) + '" data-u="' + esc(u.key) + '"', u.title, statsOf(u.groups));
+    }
+  }
+  return h;
+}
+
+function rowHtml(it) {
+  const r = data.items[it.id] || {};
+  const topic = topicOf(it);
+  const st = r.status || "none";
+  return '<button class="row" data-a="openSheet" data-id="' + esc(it.id) + '">' +
+    '<span class="rl"><b>' + esc(it.label) + "</b>" +
+    (topic ? '<span class="tag">' + esc(topic) + "</span>" : "") +
+    (r.note ? '<span class="sub">' + esc(r.note) + "</span>" : "") + "</span>" +
+    '<span class="chip ' + st + '">' + (CHIP_TEXT[st] || "—") + "</span></button>";
+}
+
+function unitView(bookId, key) {
+  const b = findBook(bookId), u = findUnit(b, key);
+  if (!u) return '<div class="empty">לא נמצא</div>';
+  let h = bannersHtml();
+  for (const g of u.groups) {
+    if (g.name) h += '<div class="group-title">' + esc(g.name) + "</div>";
+    if (!g.items.length) h += '<div class="empty">אין שאלות בפרק הזה עדיין</div>';
+    for (const it of g.items) h += rowHtml(it);
+  }
+  return h;
+}
+
+function reviewView() {
+  const list = [];
+  for (const b of cat()) for (const u of b.units) for (const g of u.groups) for (const it of g.items) {
+    const r = data.items[it.id];
+    if (r && r.status === "review" && (!reviewTopic || topicOf(it) === reviewTopic)) list.push({ it: it, r: r });
+  }
+  list.sort(function (a, b) { return String(a.r.date || "").localeCompare(String(b.r.date || "")); });
+  let h = bannersHtml();
+  h += '<label class="f">סינון לפי נושא<select data-f="reviewTopic"><option value="">כל הנושאים</option>' +
+    TOPICS.map(function (t) { return '<option value="' + esc(t) + '"' + (t === reviewTopic ? " selected" : "") + ">" + esc(t) + "</option>"; }).join("") +
+    "</select></label>";
+  h += '<h2>' + list.length + " שאלות לחזרה (הישנות קודם)</h2>";
+  if (!list.length) h += '<div class="empty">אין שאלות שסומנו "לחזור"' + (reviewTopic ? " בנושא הזה" : "") + ".</div>";
+  for (const x of list) {
+    const topic = topicOf(x.it);
+    h += '<button class="row" data-a="openSheet" data-id="' + esc(x.it.id) + '"><span class="rl"><b>' + esc(x.it.full) + "</b>" +
+      (topic ? '<span class="tag">' + esc(topic) + "</span>" : "") +
+      '<span class="sub">סומן ב-' + esc(x.r.date ? fmtDate(x.r.date) : "") + (x.r.note ? " · " + esc(x.r.note) : "") + "</span></span>" +
+      '<span class="chip review">לחזור</span></button>';
+  }
+  return h;
+}
+
+function settingsView() {
+  let h = bannersHtml();
+  const n = Object.keys(data.items).length;
+  h += "<h2>גיבוי</h2>";
+  h += '<div class="card"><p class="muted" style="margin-top:0">הנתונים נשמרים בדפדפן בטלפון. גיבוי מגן עליהם אם הדפדפן נמחק או שמחליפים מכשיר. מומלץ לשלוח גיבוי פעם בשבוע ל-Drive, למייל או לווטסאפ.' +
+    (data.lastExport ? "<br>גיבוי אחרון: " + esc(fmtDate(data.lastExport.slice(0, 10))) : "<br>עדיין לא בוצע גיבוי.") + "</p>" +
+    '<button class="btn primary" data-a="shareFile">שיתוף גיבוי (Drive, ווטסאפ, מייל)</button>' +
+    '<button class="btn" data-a="exportFile">הורדת קובץ גיבוי</button>' +
+    '<button class="btn" data-a="exportCopy">העתקת הנתונים (אם ההורדה לא עובדת)</button>' +
+    '<div id="exportBox"></div></div>';
+  h += "<h2>שחזור מגיבוי</h2>";
+  h += '<div class="card"><label class="f" style="margin-top:0">בחירת קובץ גיבוי<input type="file" id="fileIn" accept=".json,application/json" data-f="file"></label>' +
+    '<label class="f">או הדבקת הנתונים<textarea class="json" id="pasteIn" placeholder="הדביקי כאן את תוכן הגיבוי"></textarea></label>' +
+    '<button class="btn" data-a="importPaste">שחזור מהטקסט שהודבק</button></div>';
+  h += "<h2>ספרי שאלות</h2>";
+  h += '<div class="card">';
+  if (!data.customBooks.length) h += '<p class="muted" style="margin-top:0">ספר שאלות הוא ספר בלי מבחנים, עם פרקים ושאלות ממוספרות. אפשר להוסיף כמה שרוצים.</p>';
+  for (const cb of data.customBooks) {
+    h += '<div class="qrow"><b>' + esc(cb.name) + '</b><span class="acts"><button class="btn small" data-a="editBook" data-id="' + esc(cb.id) + '">עריכה</button></span></div>';
+  }
+  h += '<label class="f">שם ספר חדש<input type="text" id="newBookName" placeholder="למשל: שם הספר"></label>' +
+    '<button class="btn primary" data-a="addBook">הוספת ספר שאלות</button></div>';
+  const ps = persistState === true ? "הנתונים מוגנים מפני ניקוי אוטומטי של הדפדפן." :
+    persistState === false ? "הדפדפן עדיין לא סימן את הנתונים כמוגנים. התקנה למסך הבית ושימוש רגיל בדרך כלל מסדרים את זה. הגיבוי חשוב במיוחד." : "";
+  h += '<p class="muted" style="text-align:center;margin-top:20px">גרסת נתונים ' + DATA_VERSION + " · " + n + " רשומות שמורות" + (ps ? "<br>" + esc(ps) : "") + "</p>";
+  return h;
+}
+
+function topicOptions(selected) {
+  const list = TOPICS.slice();
+  if (selected && list.indexOf(selected) < 0) list.push(selected);
+  return '<option value="">ללא נושא</option>' + list.map(function (t) {
+    return '<option value="' + esc(t) + '"' + (t === selected ? " selected" : "") + ">" + esc(t) + "</option>";
+  }).join("");
+}
+
+function findCustom(id) { return data.customBooks.find(function (b) { return b.id === id; }); }
+
+function editBookView(id) {
+  const cb = findCustom(id);
+  if (!cb) return '<div class="empty">לא נמצא</div>';
+  let h = bannersHtml();
+  h += '<label class="f" style="margin-top:0">שם הספר<input type="text" data-f="bookName" data-id="' + esc(cb.id) + '" value="' + esc(cb.name) + '"></label>';
+  h += "<h2>פרקים</h2>";
+  if (!cb.chapters.length) h += '<div class="empty">עדיין אין פרקים. מוסיפים פרק ואז שאלות.</div>';
+  for (const ch of cb.chapters) {
+    const hid = ch.questions.filter(function (q) { return q.hidden; }).length;
+    h += '<div class="qrow"><span><b>' + esc(ch.name) + '</b><br><span class="muted">' + ch.questions.length + " שאלות" + (hid ? " (" + hid + " מוסתרות)" : "") +
+      (ch.topic ? " · " + esc(ch.topic) : "") + '</span></span><span class="acts"><button class="btn small" data-a="editChapter" data-id="' + esc(cb.id) + '" data-c="' + esc(ch.id) + '">עריכה</button></span></div>';
+  }
+  h += '<div class="card" style="margin-top:12px"><label class="f" style="margin-top:0">שם פרק חדש<input type="text" id="newChName" placeholder="למשל: הסתברות"></label>' +
+    '<label class="f">נושא קבוע לכל שאלות הפרק (לא חובה)<select id="newChTopic">' + topicOptions("") + "</select></label>" +
+    '<button class="btn primary" data-a="addChapter" data-id="' + esc(cb.id) + '">הוספת פרק</button></div>';
+  return h;
+}
+
+function editChapterView(id, cid) {
+  const cb = findCustom(id);
+  const ch = cb && cb.chapters.find(function (c) { return c.id === cid; });
+  if (!ch) return '<div class="empty">לא נמצא</div>';
+  let h = bannersHtml();
+  h += '<label class="f" style="margin-top:0">שם הפרק<input type="text" data-f="chName" data-id="' + esc(cb.id) + '" data-c="' + esc(ch.id) + '" value="' + esc(ch.name) + '"></label>';
+  h += '<label class="f">נושא קבוע (לא חובה)<select data-f="chTopic" data-id="' + esc(cb.id) + '" data-c="' + esc(ch.id) + '">' + topicOptions(ch.topic) + "</select></label>";
+  h += "<h2>הוספת שאלות</h2>";
+  h += '<div class="card"><div class="inline"><label class="f" style="margin-top:0">משאלה<input type="number" inputmode="numeric" min="1" id="qFrom"></label>' +
+    '<label class="f" style="margin-top:0">עד שאלה<input type="number" inputmode="numeric" min="1" id="qTo"></label></div>' +
+    '<label class="f">מספר סעיפים בכל שאלה (0 = בלי סעיפים)<input type="number" inputmode="numeric" min="0" max="10" value="0" id="qSecs"></label>' +
+    '<p class="muted">לשאלה אחת: אותו מספר בשני השדות.</p>' +
+    '<button class="btn primary" data-a="addRange" data-id="' + esc(cb.id) + '" data-c="' + esc(ch.id) + '">הוספה</button></div>';
+  h += "<h2>השאלות בפרק</h2>";
+  if (!ch.questions.length) h += '<div class="empty">אין שאלות עדיין</div>';
+  for (const q of ch.questions) {
+    h += '<div class="qrow' + (q.hidden ? " hid" : "") + '"><span><b>שאלה ' + q.n + "</b>" + (q.sections ? ' <span class="muted">· ' + q.sections + " סעיפים</span>" : "") +
+      (q.hidden ? ' <span class="muted">· מוסתרת</span>' : "") + '</span><span class="acts">' +
+      '<button class="btn small" data-a="toggleHide" data-id="' + esc(cb.id) + '" data-c="' + esc(ch.id) + '" data-n="' + q.n + '">' + (q.hidden ? "הצגה" : "הסתרה") + "</button>" +
+      '<button class="btn small danger" data-a="delQuestion" data-id="' + esc(cb.id) + '" data-c="' + esc(ch.id) + '" data-n="' + q.n + '">מחיקה</button></span></div>';
+  }
+  return h;
+}
+
+function sheetHtml() {
+  const it = itemById(sheetId);
+  if (!it) return "";
+  const r = data.items[sheetId] || {};
+  const st = r.status || "none";
+  const btn = function (s) { return '<button class="' + s + (st === s ? " on" : "") + '" data-a="setStatus" data-s="' + s + '">' + STATUS_TEXT[s] + "</button>"; };
+  let h = '<div class="backdrop" data-a="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true">';
+  h += "<h3>" + esc(it.full) + "</h3>";
+  h += '<div class="stbtns">' + btn("none") + btn("easy") + btn("review") + "</div>";
+  if (r.status && r.date) h += '<p class="muted" style="margin:8px 0 0">סומן ב-' + esc(fmtDate(r.date)) + "</p>";
+  if (it.fixedTopic) h += '<label class="f">נושא<div style="margin-top:4px"><span class="tag">' + esc(it.fixedTopic) + "</span></div></label>";
+  else h += '<label class="f">נושא<select data-f="topic">' + topicOptions(r.topic || "") + "</select></label>";
+  h += '<label class="f">הערה<textarea data-f="note" rows="2" placeholder="לא חובה">' + esc(r.note || "") + "</textarea></label>";
+  h += '<button class="btn primary" data-a="closeSheet">סגירה</button></div>';
+  return h;
+}
+
+function confirmHtml() {
+  if (!pending) return "";
+  return '<div class="dlg-back"></div><div class="dlg" role="alertdialog"><p>' + esc(pending.text) + '</p><div class="two" style="margin-top:12px">' +
+    '<button class="btn" style="margin:0" data-a="confirmNo">ביטול</button>' +
+    '<button class="btn primary' + (pending.danger ? " danger" : "") + '" style="margin:0" data-a="confirmYes">' + esc(pending.ok) + "</button></div></div>";
+}
+
+/* =====================================================================
+   Render
+   ===================================================================== */
+function titleOf(v) {
+  switch (v.n) {
+    case "home": return "התרגול שלי";
+    case "review": return "לחזרה";
+    case "settings": return "הגדרות";
+    case "book": { const b = findBook(v.b); return b ? b.name : ""; }
+    case "unit": { const b = findBook(v.b), u = findUnit(b, v.u); return b && u ? (b.kind === "exams" ? b.name + " · " + u.title : u.title) : ""; }
+    case "editBook": { const cb = findCustom(v.id); return cb ? "עריכת " + cb.name : ""; }
+    case "editChapter": return "עריכת פרק";
+  }
+  return "";
+}
+
+function bodyOf(v) {
+  switch (v.n) {
+    case "home": return homeView();
+    case "review": return reviewView();
+    case "settings": return settingsView();
+    case "book": return bookView(v.b);
+    case "unit": return unitView(v.b, v.u);
+    case "editBook": return editBookView(v.id);
+    case "editChapter": return editChapterView(v.id, v.c);
+  }
+  return "";
+}
+
+function render(resetScroll) {
+  const v = cur();
+  const key = JSON.stringify(v);
+  const y = window.scrollY;
+  const on = stack[0].n;
+  document.getElementById("app").innerHTML =
+    "<header>" + (stack.length > 1 ? '<button class="back" data-a="back">→ חזרה</button>' : "") +
+    "<h1>" + esc(titleOf(v)) + "</h1></header><main>" + bodyOf(v) + "</main>" +
+    '<nav class="tabs">' +
+    '<button class="' + (on === "home" ? "on" : "") + '" data-a="tab" data-t="home"><span class="ico">📚</span>ספרים</button>' +
+    '<button class="' + (on === "review" ? "on" : "") + '" data-a="tab" data-t="review"><span class="ico">🔁</span>לחזרה</button>' +
+    '<button class="' + (on === "settings" ? "on" : "") + '" data-a="tab" data-t="settings"><span class="ico">⚙️</span>הגדרות</button></nav>';
+  document.getElementById("overlay").innerHTML = (sheetId ? sheetHtml() : "") + confirmHtml();
+  document.body.classList.toggle("locked", !!(sheetId || pending));
+  if (resetScroll || key !== lastViewKey) window.scrollTo(0, 0); else window.scrollTo(0, y);
+  lastViewKey = key;
+}
+
+/* =====================================================================
+   Backup: export / share / import
+   ===================================================================== */
+// Builds the backup text. The "last backup" date is stored only when markDone is true,
+// so a cancelled share does not reset the 14-day reminder.
+function exportJson(markDone) {
+  const stamp = new Date().toISOString();
+  if (markDone) { data.lastExport = stamp; save(); }
+  const out = Object.assign({}, data, { lastExport: markDone ? stamp : data.lastExport, exportedAt: stamp });
+  return JSON.stringify(out, null, 1);
+}
+
+function exportFile() {
+  const json = exportJson(true);
+  try {
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "bagrut-backup-" + today() + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    flash = "קובץ הגיבוי נוצר. אם הוא לא ירד, אפשר להשתמש ב\"העתקת הנתונים\".";
+  } catch (e) {
+    flash = "ההורדה נכשלה. אפשר להשתמש ב\"העתקת הנתונים\".";
+  }
+  render();
+}
+
+// Opens the phone's share sheet with the backup file (Drive, WhatsApp, email...).
+// Falls back to a normal download where sharing files is not supported.
+function shareFile() {
+  const json = exportJson(false);
+  let file;
+  try { file = new File([json], "bagrut-backup-" + today() + ".json", { type: "application/json" }); } catch (e) { file = null; }
+  if (!(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] }))) {
+    flash = "השיתוף לא נתמך במכשיר הזה, לכן הקובץ יורד במקום.";
+    exportFile(); return;
+  }
+  navigator.share({ files: [file], title: "גיבוי תרגול בגרות" }).then(function () {
+    data.lastExport = new Date().toISOString(); save();
+    flash = "הגיבוי נשלח. כדאי לוודא שהקובץ הגיע ליעד.";
+    render();
+  }, function (err) {
+    if (err && err.name === "AbortError") return;   // she closed the share sheet: nothing happened
+    flash = "השיתוף נכשל. אפשר ללחוץ על \"הורדת קובץ גיבוי\".";
+    render();
+  });
+}
+
+function exportCopy() {
+  const json = exportJson(true);
+  render();
+  const box = document.getElementById("exportBox");
+  const show = function (msg) {
+    box.innerHTML = '<p class="muted">' + msg + '</p><textarea class="json" id="exportText" readonly></textarea>';
+    const ta = document.getElementById("exportText");
+    ta.value = json; ta.focus(); ta.select();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(json).then(function () { show("הנתונים הועתקו. אפשר להדביק אותם במסמך או בהודעה לעצמך ולשמור."); },
+      function () { show("ההעתקה האוטומטית לא עבדה. סמני את הטקסט למטה, העתיקי ושמרי אותו."); });
+  } else show("סמני את הטקסט למטה, העתיקי ושמרי אותו.");
+}
+
+function importText(text) {
+  let parsed;
+  try { parsed = JSON.parse(text); } catch (e) { flash = "הטקסט אינו קובץ גיבוי תקין."; render(); return; }
+  let next;
+  try {
+    if (!parsed || parsed.app !== "bagrut-tracker") throw new Error("not-our-data");
+    next = normalize(migrate(parsed));
+  } catch (e) {
+    flash = e.message === "newer-version" ? "הגיבוי נוצר בגרסה חדשה יותר של האפליקציה, ולכן לא ניתן לשחזר אותו כאן."
+      : "הקובץ אינו גיבוי של האפליקציה הזו.";
+    render(); return;
+  }
+  next.lastExport = data.lastExport;
+  pending = {
+    text: "השחזור יחליף את כל הנתונים הנוכחיים (" + Object.keys(data.items).length + " רשומות) בנתוני הגיבוי (" + Object.keys(next.items).length + " רשומות). להמשיך?",
+    ok: "שחזור", danger: true,
+    onOk: function () { data = next; save(); invalidate(); stack = [{ n: "settings" }]; sheetId = null; flash = "הנתונים שוחזרו."; }
+  };
+  render();
+}
+
+/* =====================================================================
+   Custom question books
+   ===================================================================== */
+function addBook(name) {
+  name = name.trim();
+  if (!name) { flash = "יש להזין שם לספר."; render(); return; }
+  const cb = { id: "b" + data.nextBookId++, name: name, nextChapterId: 1, chapters: [] };
+  data.customBooks.push(cb); save(); invalidate();
+  stack = [{ n: "settings" }, { n: "editBook", id: cb.id }]; flash = ""; render(true);
+}
+function addChapter(id, name, topic) {
+  const cb = findCustom(id); name = name.trim();
+  if (!cb) return;
+  if (!name) { flash = "יש להזין שם לפרק."; render(); return; }
+  const ch = { id: "c" + cb.nextChapterId++, name: name, topic: topic || "", questions: [] };
+  cb.chapters.push(ch); save(); invalidate();
+  flash = "הפרק נוסף. אפשר להוסיף לו שאלות."; stack.push({ n: "editChapter", id: cb.id, c: ch.id }); render(true);
+}
+function addRange(id, cid, from, to, secs) {
+  const cb = findCustom(id), ch = cb && cb.chapters.find(function (c) { return c.id === cid; });
+  if (!ch) return;
+  if (!(from >= 1) || !(to >= from) || to > 999 || to - from > 299) { flash = "טווח לא תקין. יש להזין מספרים (עד 300 שאלות בכל הוספה)."; render(); return; }
+  if (!(secs >= 0 && secs <= 10)) { flash = "מספר הסעיפים צריך להיות בין 0 ל-10."; render(); return; }
+  let added = 0, existed = 0;
+  for (let n = from; n <= to; n++) {
+    const q = ch.questions.find(function (x) { return x.n === n; });
+    if (q) { existed++; q.hidden = false; } else { ch.questions.push({ n: n, sections: secs, hidden: false }); added++; }
+  }
+  ch.questions.sort(function (a, b) { return a.n - b.n; });
+  save(); invalidate();
+  flash = "נוספו " + added + " שאלות" + (existed ? " (" + existed + " כבר היו קיימות ולא שונו)" : "") + ".";
+  render();
+}
+function questionIds(cb, ch, q) {
+  const base = "custom:" + cb.id + ":" + ch.id + ":" + q.n;
+  if (!q.sections) return [base];
+  const ids = [];
+  for (let i = 0; i < q.sections; i++) ids.push(base + LETTERS_KEY[i]);
+  return ids;
+}
+
+/* =====================================================================
+   Events
+   ===================================================================== */
+document.addEventListener("click", function (e) {
+  const el = e.target.closest("[data-a]");
+  if (!el) return;
+  const a = el.dataset.a;
+  switch (a) {
+    case "back": back(); break;
+    case "tab": tab(el.dataset.t); break;
+    case "openBook": nav({ n: "book", b: el.dataset.id }); break;
+    case "openUnit": nav({ n: "unit", b: el.dataset.b, u: el.dataset.u }); break;
+    case "openSheet": sheetId = el.dataset.id; render(); break;
+    case "closeSheet": sheetId = null; render(); break;
+    case "setStatus": setStatus(sheetId, el.dataset.s); askPersist(); render(); break;
+    case "confirmNo": pending = null; render(); break;
+    case "confirmYes": { const p = pending; pending = null; if (p && p.onOk) p.onOk(); render(true); break; }
+    case "shareFile": shareFile(); break;
+    case "exportFile": exportFile(); break;
+    case "exportCopy": exportCopy(); break;
+    case "importPaste": importText(document.getElementById("pasteIn").value); break;
+    case "addBook": addBook(document.getElementById("newBookName").value); break;
+    case "editBook": nav({ n: "editBook", id: el.dataset.id }); break;
+    case "addChapter": addChapter(el.dataset.id, document.getElementById("newChName").value, document.getElementById("newChTopic").value); break;
+    case "editChapter": nav({ n: "editChapter", id: el.dataset.id, c: el.dataset.c }); break;
+    case "addRange": {
+      const from = parseInt(document.getElementById("qFrom").value, 10);
+      let to = parseInt(document.getElementById("qTo").value, 10);
+      if (isNaN(to)) to = from;
+      addRange(el.dataset.id, el.dataset.c, from, to, parseInt(document.getElementById("qSecs").value, 10) || 0);
+      break;
+    }
+    case "toggleHide": {
+      const cb = findCustom(el.dataset.id), ch = cb.chapters.find(function (c) { return c.id === el.dataset.c; });
+      const q = ch.questions.find(function (x) { return x.n === +el.dataset.n; });
+      q.hidden = !q.hidden; save(); invalidate(); render(); break;
+    }
+    case "delQuestion": {
+      const cb = findCustom(el.dataset.id), ch = cb.chapters.find(function (c) { return c.id === el.dataset.c; });
+      const q = ch.questions.find(function (x) { return x.n === +el.dataset.n; });
+      const ids = questionIds(cb, ch, q);
+      const marked = ids.some(function (i) { return data.items[i]; });
+      pending = {
+        text: marked ? "לשאלה " + q.n + " יש סימונים או הערות, והם יימחקו לצמיתות. עדיף להסתיר אותה. למחוק בכל זאת?" : "למחוק את שאלה " + q.n + "?",
+        ok: "מחיקה", danger: true,
+        onOk: function () {
+          ch.questions = ch.questions.filter(function (x) { return x !== q; });
+          ids.forEach(function (i) { delete data.items[i]; });
+          save(); invalidate();
+        }
+      };
+      render(); break;
+    }
+  }
+});
+
+document.addEventListener("change", function (e) {
+  const el = e.target, f = el.dataset && el.dataset.f;
+  if (!f) return;
+  if (f === "topic") { setTopic(sheetId, el.value); render(); }
+  else if (f === "reviewTopic") { reviewTopic = el.value; render(); }
+  else if (f === "bookName") {
+    const cb = findCustom(el.dataset.id);
+    if (cb && el.value.trim()) { cb.name = el.value.trim(); save(); invalidate(); render(); }
+  } else if (f === "chName") {
+    const cb = findCustom(el.dataset.id), ch = cb && cb.chapters.find(function (c) { return c.id === el.dataset.c; });
+    if (ch && el.value.trim()) { ch.name = el.value.trim(); save(); invalidate(); render(); }
+  } else if (f === "chTopic") {
+    const cb = findCustom(el.dataset.id), ch = cb && cb.chapters.find(function (c) { return c.id === el.dataset.c; });
+    if (ch) { ch.topic = el.value; save(); invalidate(); render(); }
+  } else if (f === "file") {
+    const file = el.files && el.files[0];
+    if (!file) return;
+    const rd = new FileReader();
+    rd.onload = function () { importText(String(rd.result)); };
+    rd.onerror = function () { flash = "לא הצלחתי לקרוא את הקובץ."; render(); };
+    rd.readAsText(file);
+  }
+});
+
+document.addEventListener("input", function (e) {
+  const el = e.target;
+  if (el.dataset && el.dataset.f === "note") setNote(sheetId, el.value);   // saved while typing, no re-render
+});
+
+render(true);
+refreshPersist();
+
+// Lets the app open without internet and be installed to the home screen.
+// Only runs when the page is served from a web address (not from a local file).
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>

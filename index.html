@@ -5,23 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>תרגול לבגרות – מתמטיקה 5 יח״ל</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#5b4fc7">
+<meta name="theme-color" content="#3f6b52">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
+/* Heebo (variable weight, SIL Open Font License), stored in the fonts folder so it works offline. */
+@font-face { font-family: "Heebo"; font-weight: 100 900; font-style: normal; font-display: swap;
+  src: url("fonts/heebo-hebrew-wght-normal.woff2") format("woff2"); unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }
+@font-face { font-family: "Heebo"; font-weight: 100 900; font-style: normal; font-display: swap;
+  src: url("fonts/heebo-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
-  --bg: #f6f4fb; --card: #ffffff; --ink: #231f3a; --muted: #6a6585; --line: #e6e0f3;
-  --accent: #5b4fc7; --accent-bg: #ece9fb;
-  --easy: #217a5a; --easy-bg: #e0f4ec; --easy-bar: #3a9a74;
-  --review: #b84a22; --review-bg: #fdeadf; --review-bar: #e07a4f;
-  --none-bg: #efecf7; --part-bg: #fdf0cc;
-  --radius: 20px; --shadow: 0 2px 12px rgba(91, 79, 199, .08);
+  --bg: #f8f4ec; --card: #ffffff; --ink: #2b2a25; --muted: #6b665b; --line: #e8e0d0;
+  --accent: #3f6b52; --accent-bg: #e3eee6;
+  --easy: #2f5a43; --easy-bg: #e1efe5; --easy-bar: #5b9a74;
+  --review: #a4492a; --review-bg: #fbe6db; --review-bar: #d9744a;
+  --none-bg: #efe9dc; --part-bg: #f7e9c4;
+  --radius: 20px; --shadow: 0 2px 12px rgba(63, 107, 82, .09);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; padding: 0; }
 body {
   background: var(--bg); color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Hebrew", "Arial Hebrew", Arial, sans-serif;
+  font-family: Heebo, system-ui, -apple-system, "Segoe UI", "Noto Sans Hebrew", "Arial Hebrew", Arial, sans-serif;
   font-size: 17px; line-height: 1.45;
   padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
@@ -30,7 +35,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 
 header {
-  position: sticky; top: 0; z-index: 5; background: rgba(246, 244, 251, .94);
+  position: sticky; top: 0; z-index: 5; background: rgba(248, 244, 236, .94);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   display: flex; align-items: center; gap: 8px; padding: 10px 16px; min-height: 60px;
 }
@@ -91,32 +96,34 @@ button.card { min-height: 72px; }
 
 nav.tabs {
   position: fixed; bottom: 0; inset-inline: 0; z-index: 6; background: var(--card);
-  border-top: 1px solid var(--line); display: flex; gap: 6px;
-  padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line); display: flex; justify-content: space-around; align-items: center; gap: 6px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
 }
-nav.tabs button { flex: 1; border: 0; background: none; min-height: 56px; font-size: 15px; font-weight: 700; color: var(--muted); border-radius: 16px; }
-nav.tabs button.on { color: var(--accent); background: var(--accent-bg); }
-nav.tabs .ico { display: block; font-size: 20px; line-height: 1.1; }
+nav.tabs button { display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: none; min-width: 56px; min-height: 52px; padding: 0 14px; font-size: 16px; font-weight: 700; color: var(--muted); border-radius: 26px; }
+nav.tabs button.on { color: var(--accent); background: var(--accent-bg); padding: 0 20px; }
+nav.tabs svg { width: 26px; height: 26px; flex: none; }
 
-.backdrop { position: fixed; inset: 0; background: rgba(35, 31, 58, .42); z-index: 20; }
+.backdrop { position: fixed; inset: 0; background: rgba(43, 42, 37, .42); z-index: 20; }
 .sheet {
   position: fixed; inset-inline: 0; bottom: 0; z-index: 21; background: var(--card);
   border-radius: 26px 26px 0 0; padding: 22px 18px calc(18px + env(safe-area-inset-bottom));
   max-height: 88vh; overflow: auto; max-width: 720px; margin: 0 auto;
-  box-shadow: 0 -8px 30px rgba(35, 31, 58, .22);
+  box-shadow: 0 -8px 30px rgba(43, 42, 37, .22);
   animation: rise .18s ease-out;
 }
 .sheet::before { content: ""; position: absolute; top: 8px; inset-inline: 0; margin: 0 auto; width: 40px; height: 4px; border-radius: 4px; background: var(--line); }
 @keyframes rise { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
 @keyframes fadein { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .sheet, .fb, .ring-fg { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .fb, .ring-fg, .rw-ic { animation: none !important; transition: none !important; } }
 .sheet h3 { margin: 4px 0 12px; font-size: 18px; }
 .stbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .stbtns button {
-  min-height: 64px; border-radius: 16px; border: 2px solid var(--line); background: var(--card);
-  font-weight: 700; font-size: 15px; padding: 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 80px; border-radius: 18px; border: 2px solid var(--line); background: var(--card); color: var(--muted);
+  font-weight: 700; font-size: 14px; padding: 6px 4px;
 }
-.stbtns button.on.none { background: var(--none-bg); border-color: var(--muted); }
+.stbtns button svg { width: 30px; height: 30px; }
+.stbtns button.on.none { background: var(--none-bg); border-color: var(--muted); color: var(--ink); }
 .stbtns button.on.easy { background: var(--easy-bg); border-color: var(--easy); color: var(--easy); }
 .stbtns button.on.review { background: var(--review-bg); border-color: var(--review); color: var(--review); }
 label.f { display: block; margin-top: 12px; font-weight: 600; font-size: 15px; }
@@ -144,14 +151,14 @@ textarea { resize: vertical; }
 .qrow.hid { opacity: .55; }
 .qrow .acts { display: flex; gap: 6px; }
 .dlg { position: fixed; z-index: 30; inset-inline: 16px; top: 18vh; background: var(--card); border-radius: 22px; padding: 20px; max-width: 460px; margin: 0 auto; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
-.dlg-back { position: fixed; inset: 0; background: rgba(35,31,58,.5); z-index: 29; }
+.dlg-back { position: fixed; inset: 0; background: rgba(43,42,37,.5); z-index: 29; }
 .dlg p { margin: 0 0 6px; }
 .dlg .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 /* summary card (home) */
 .summary {
   display: flex; align-items: center; gap: 16px; color: #fff; border-radius: 24px; padding: 18px; margin: 4px 0 12px;
-  background: linear-gradient(135deg, #5b4fc7, #7160d8); box-shadow: 0 6px 20px rgba(91, 79, 199, .28);
+  background: linear-gradient(135deg, #3f6b52, #4d7d62); box-shadow: 0 6px 20px rgba(63, 107, 82, .28);
 }
 .ring { position: relative; width: 92px; height: 92px; flex: none; }
 .ring svg { width: 92px; height: 92px; transform: rotate(-90deg); }
@@ -163,6 +170,28 @@ textarea { resize: vertical; }
 .summary .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .summary .pill { background: rgba(255, 255, 255, .2); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 700; }
 
+/* reward step in the sheet */
+.reward { text-align: center; padding: 8px 0 2px; }
+.rw-ic { width: 96px; height: 96px; margin: 6px auto 10px; animation: pop .5s cubic-bezier(.2, 1.4, .4, 1); }
+.rw-ic svg { width: 96px; height: 96px; display: block; }
+.rw-ic .o { fill: var(--easy-bg); } .rw-ic .i { fill: var(--accent); }
+.reward.rv .rw-ic .o { fill: var(--review-bg); } .reward.rv .rw-ic .i { fill: var(--review-bar); }
+.rw-h { font-size: 25px; margin: 0 0 4px; font-weight: 800; }
+.rw-p { margin: 0 8px; color: var(--muted); font-size: 16px; }
+.rw-w { display: inline-block; margin: 12px 0 2px; background: var(--accent-bg); color: var(--accent); border-radius: 999px; padding: 4px 16px; font-weight: 700; font-size: 14px; }
+@keyframes pop { from { transform: scale(.55); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* progress by topic: tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tile { display: block; width: 100%; text-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); min-height: 108px; }
+.tile .big { display: block; font-size: 30px; font-weight: 800; line-height: 1.05; }
+.tile .tn { display: block; font-size: 14px; font-weight: 600; margin-top: 2px; line-height: 1.25; }
+.tile .sp { display: flex; gap: 3px; height: 7px; margin-top: 10px; border-radius: 4px; overflow: hidden; background: var(--none-bg); }
+.tile .sp i { display: block; background: var(--easy-bar); } .tile .sp i.r { background: var(--review-bar); }
+.tile .tc { display: flex; gap: 10px; margin-top: 6px; font-size: 13px; font-weight: 700; }
+.tile .tc .e { color: var(--easy); } .tile .tc .r { color: var(--review); }
+.tile.zero { box-shadow: none; background: transparent; border-style: dashed; color: var(--muted); }
+.tile.zero .big { font-size: 22px; font-weight: 700; }
 /* progress by topic */
 .trow { display: block; width: 100%; text-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow); }
 button.trow { min-height: 64px; }
@@ -258,6 +287,19 @@ const MIGRATIONS = {
 /* =====================================================================
    Helpers
    ===================================================================== */
+// Icons: simple inline SVG, drawn with the current text colour.
+const SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const ICON = {
+  books: SVG_OPEN + '<rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="M17 5l3 1-3.5 14-3-1z"/></svg>',
+  repeat: SVG_OPEN + '<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>',
+  sliders: SVG_OPEN + '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
+  none: SVG_OPEN + '<circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/></svg>',
+  easy: SVG_OPEN + '<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg>',
+  review: SVG_OPEN + '<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>'
+};
+const RW_CHECK = '<svg viewBox="0 0 54 54" aria-hidden="true"><circle class="o" cx="27" cy="27" r="25"/><circle class="i" cx="27" cy="27" r="17"/><path d="M19 27.5L25 33l10.5-11.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const RW_AGAIN = '<svg viewBox="0 0 54 54" aria-hidden="true"><circle class="o" cx="27" cy="27" r="25"/><circle class="i" cx="27" cy="27" r="17"/><g transform="translate(14.5 14.5) scale(1.04)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></g></svg>';
+const SHORT_TEXT = { none: "לא נעשתה", easy: "קלה", review: "לחזור" };
 const LETTERS_HEB = ["א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט", "י"];
 const LETTERS_KEY = "abcdefghij";
 const STATUS_TEXT = { none: "לא נעשתה", easy: "נעשתה – קלה", review: "נעשתה – לחזור" };
@@ -597,14 +639,16 @@ function markWithFeedback(id, status) {
   const wasUnit = allDone(unitItems), wasGroup = allDone(it.group.items);
   setStatus(id, status);
   if (status === "none") return "";
-  const book = findBook(it.bookId);
+  const book = findBook(it.bookId), week = overallStats().week, topic = topicOf(it);
+  const base = { status: status, week: week };
   if (!wasUnit && allDone(unitItems)) {
-    return { done: true, text: book.kind === "exams" ? "סיימת את " + it.unit.title + " – כל הכבוד על ההתמדה. אפשר לנשום עמוק." : "סיימת את " + it.unit.title + " – עבודה יפה. אפשר לקחת הפסקה." };
+    return Object.assign(base, { done: true, head: "סיימת את " + it.unit.title, text: book.kind === "exams" ? "כל הכבוד על ההתמדה. אפשר לנשום עמוק." : "עבודה יפה. אפשר לקחת הפסקה." });
   }
   if (!wasGroup && it.group.name && allDone(it.group.items)) {
-    return { done: true, text: "סיימת את " + it.group.name + " – עוד צעד קטן קדימה." };
+    return Object.assign(base, { done: true, head: "סיימת פרק", text: it.group.name + " – עוד צעד קטן קדימה." });
   }
-  return { done: false, text: status === "easy" ? "נשמר. יופי – שאלה קלה." : "נשמר. מעולה שסימנת, תחזרי אליה בהמשך." };
+  if (status === "easy") return Object.assign(base, { done: false, head: "כל הכבוד!", text: topic ? "עוד שאלה קלה בנושא " + topic + "." : "עוד שאלה קלה מאחורייך." });
+  return Object.assign(base, { done: false, head: "יפה שסימנת", text: "השאלה תחכה לך בלשונית \"לחזרה\"." });
 }
 function setTopic(id, topic) {
   const r = data.items[id] || {};
@@ -635,6 +679,7 @@ let pending = null;       // confirm dialog
 let reviewTopic = "";
 let sheetMsg = null;       // calm message shown inside the sheet after marking
 let newTopicMode = false;  // sheet: typing a new topic name
+let sheetStep = "edit";    // "reward" = the celebration step right after marking
 let lastViewKey = "";
 
 function nav(v) { stack.push(v); flash = ""; render(true); }
@@ -703,17 +748,17 @@ function topicProgressHtml() {
   for (const t of names) { const x = st[t]; if (x) { any = true; max = Math.max(max, x.easy + x.review); } }
   let h = "<h2>התקדמות לפי נושא</h2>";
   if (!any) return h + '<p class="muted">אחרי שתסמני שאלות ותבחרי להן נושא, כאן יופיע המצב בכל נושא.</p>';
-  h += '<p class="muted">כמה שאלות נעשו בכל נושא, ומתוכן כמה קלות וכמה לחזרה.</p>';
+  h += '<p class="muted">כמה שאלות נעשו בכל נושא, ומתוכן כמה קלות וכמה לחזרה. לחיצה על נושא עם שאלות לחזרה פותחת אותן.</p>';
+  h += '<div class="tiles">';
   for (const t of names) {
     const x = st[t] || { easy: 0, review: 0 }, n = x.easy + x.review;
-    const label = t || "ללא נושא";
-    const bar = '<div class="bar"><i style="width:' + (max ? 100 * x.easy / max : 0) + '%"></i><i class="r" style="width:' + (max ? 100 * x.review / max : 0) + '%"></i></div>';
-    const body = '<div class="tt"><span>' + esc(label) + "</span><span>" + (n ? n + " נעשו" : "עדיין לא") + "</span></div>" + (n ? bar : "") +
-      (n ? '<div class="tm"><span class="e">קלות: ' + x.easy + '</span><span class="r">לחזרה: ' + x.review + "</span></div>" : "");
-    if (x.review && t) h += '<button class="trow" data-a="topicReview" data-t="' + esc(t) + '">' + body + "</button>";
-    else h += '<div class="trow' + (n ? "" : " zero") + '">' + body + "</div>";
+    const body = '<span class="big">' + n + '</span><span class="tn">' + esc(t || "ללא נושא") + "</span>" +
+      (n ? '<span class="sp"><i style="flex:' + x.easy + '"></i>' + (x.review ? '<i class="r" style="flex:' + x.review + '"></i>' : "") + "</span>" +
+        '<span class="tc"><span class="e">קלות ' + x.easy + '</span><span class="r">לחזרה ' + x.review + "</span></span>" : "");
+    if (x.review && t) h += '<button class="tile" data-a="topicReview" data-t="' + esc(t) + '">' + body + "</button>";
+    else h += '<div class="tile' + (n ? "" : " zero") + '">' + body + "</div>";
   }
-  return h;
+  return h + "</div>";
 }
 
 function bookView(bookId) {
@@ -875,16 +920,28 @@ function editChapterView(id, cid) {
   return h;
 }
 
+function rewardHtml(it) {
+  const m = sheetMsg, good = m.done || m.status === "easy";
+  return '<div class="reward' + (good ? "" : " rv") + '"><div class="rw-ic">' + (good ? RW_CHECK : RW_AGAIN) + "</div>" +
+    '<h3 class="rw-h">' + esc(m.head) + '</h3><p class="rw-p">' + esc(m.text) + "</p>" +
+    '<span class="rw-w">' + esc(m.week === 1 ? "השבוע: שאלה אחת" : "השבוע: " + m.week + " שאלות") + "</span>" +
+    '<button class="btn primary" data-a="closeSheet">להמשיך</button>' +
+    '<button class="btn" data-a="editFromReward">הוספת נושא והערה</button></div>';
+}
+
 function sheetHtml() {
   const it = itemById(sheetId);
   if (!it) return "";
   const r = data.items[sheetId] || {};
   const st = r.status || "none";
-  const btn = function (s) { return '<button class="' + s + (st === s ? " on" : "") + '" data-a="setStatus" data-s="' + s + '">' + STATUS_TEXT[s] + "</button>"; };
+  const btn = function (s) {
+    return '<button class="' + s + (st === s ? " on" : "") + '" data-a="setStatus" data-s="' + s + '" aria-label="' + STATUS_TEXT[s] + '" aria-pressed="' + (st === s) + '">' + ICON[s] + "<span>" + SHORT_TEXT[s] + "</span></button>";
+  };
   let h = '<div class="backdrop" data-a="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true">';
+  if (sheetStep === "reward" && sheetMsg && sheetMsg.head) return h + rewardHtml(it) + "</div>";
   h += "<h3>" + esc(it.full) + "</h3>";
   h += '<div class="stbtns">' + btn("none") + btn("easy") + btn("review") + "</div>";
-  if (sheetMsg && sheetMsg.text) h += '<div class="fb' + (sheetMsg.done ? " done" : "") + '" role="status">' + esc(sheetMsg.text) + "</div>";
+  if (sheetMsg && sheetMsg.text && !sheetMsg.head) h += '<div class="fb" role="status">' + esc(sheetMsg.text) + "</div>";
   if (r.status && r.date) h += '<p class="muted" style="margin:8px 0 0">סומן ב-' + esc(fmtDate(r.date)) + "</p>";
   if (it.fixedTopic) h += '<label class="f">נושא<div style="margin-top:4px"><span class="tag">' + esc(it.fixedTopic) + "</span></div></label>";
   else if (newTopicMode) {
@@ -937,6 +994,11 @@ function bodyOf(v) {
   return "";
 }
 
+// Bottom bar: icons only; the open tab shows its name next to the icon.
+function navBtn(t, label, icon, on) {
+  return '<button class="' + (on === t ? "on" : "") + '" data-a="tab" data-t="' + t + '" aria-label="' + label + '"' + (on === t ? ' aria-current="page"' : "") + ">" + icon + (on === t ? "<span>" + label + "</span>" : "") + "</button>";
+}
+
 function render(resetScroll) {
   const v = cur();
   const key = JSON.stringify(v);
@@ -945,10 +1007,7 @@ function render(resetScroll) {
   document.getElementById("app").innerHTML =
     "<header>" + (stack.length > 1 ? '<button class="back" data-a="back">→ חזרה</button>' : "") +
     "<h1>" + esc(titleOf(v)) + "</h1></header><main>" + bodyOf(v) + "</main>" +
-    '<nav class="tabs">' +
-    '<button class="' + (on === "home" ? "on" : "") + '" data-a="tab" data-t="home"><span class="ico">📚</span>ספרים</button>' +
-    '<button class="' + (on === "review" ? "on" : "") + '" data-a="tab" data-t="review"><span class="ico">🔁</span>לחזרה</button>' +
-    '<button class="' + (on === "settings" ? "on" : "") + '" data-a="tab" data-t="settings"><span class="ico">⚙️</span>הגדרות</button></nav>';
+    '<nav class="tabs">' + navBtn("home", "ספרים", ICON.books, on) + navBtn("review", "לחזרה", ICON.repeat, on) + navBtn("settings", "הגדרות", ICON.sliders, on) + "</nav>";
   document.getElementById("overlay").innerHTML = (sheetId ? sheetHtml() : "") + confirmHtml();
   document.body.classList.toggle("locked", !!(sheetId || pending));
   if (resetScroll || key !== lastViewKey) window.scrollTo(0, 0); else window.scrollTo(0, y);
@@ -1093,12 +1152,14 @@ document.addEventListener("click", function (e) {
     case "tab": tab(el.dataset.t); break;
     case "openBook": nav({ n: "book", b: el.dataset.id }); break;
     case "openUnit": nav({ n: "unit", b: el.dataset.b, u: el.dataset.u }); break;
-    case "openSheet": sheetId = el.dataset.id; sheetMsg = null; newTopicMode = false; render(); break;
-    case "closeSheet": sheetId = null; sheetMsg = null; newTopicMode = false; render(); break;
+    case "openSheet": sheetId = el.dataset.id; sheetMsg = null; newTopicMode = false; sheetStep = "edit"; render(); break;
+    case "closeSheet": sheetId = null; sheetMsg = null; newTopicMode = false; sheetStep = "edit"; render(); break;
+    case "editFromReward": sheetStep = "edit"; sheetMsg = null; render(); break;
     case "setStatus": {
       const res = markWithFeedback(sheetId, el.dataset.s);
       sheetMsg = res || null;
-      if (res && res.done) flash = res.text;   // stays visible on the exam / chapter screen after the sheet closes
+      sheetStep = res ? "reward" : "edit";
+      if (res && res.done) flash = res.head + ". " + res.text;   // stays visible on the exam / chapter screen after the sheet closes
       askPersist(); render(); break;
     }
     case "saveNewTopic": saveNewTopic(); break;
